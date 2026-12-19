@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار تورانس للتفكير الإبداعي | النسخة الاحترافية</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js & html2canvas -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        // Tailwind Configuration for Dynamic Themes
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        themeBg: 'var(--bg)',
+                        themeSurface: 'var(--surface)',
+                        themePrimary: 'var(--primary)',
+                        themePrimaryHover: 'var(--primary-hover)',
+                        themeText: 'var(--text)',
+                        themeTextMuted: 'var(--text-muted)',
+                        themeBorder: 'var(--border)'
+                    },
+                    fontFamily: {
+                        primary: 'var(--font-primary)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Variables - Refero Theme (Default) */
+        :root {
+            --bg: #FAFAFA;
+            --surface: #FFFFFF;
+            --primary: #111111;
+            --primary-hover: #333333;
+            --text: #111111;
+            --text-muted: #666666;
+            --border: #E2E2E2;
+            --font-primary: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+            --radius-main: 12px;
+            --radius-btn: 8px;
+            --shadow-card: 0 4px 12px rgba(0,0,0,0.05);
+            --border-width: 1px;
+        }
+
+        /* Duolingo Theme */
+        body[data-theme="duolingo"] {
+            --bg: #ffffff;
+            --surface: #ffffff;
+            --primary: #58cc02;
+            --primary-hover: #4ea600;
+            --text: #4b4b4b;
+            --text-muted: #afafaf;
+            --border: #e5e5e5;
+            --font-primary: 'Nunito', 'Baloo Bhaijaan 2', sans-serif;
+            --radius-main: 16px;
+            --radius-btn: 12px;
+            --shadow-card: 0 4px 0 #e5e5e5;
+            --border-width: 2px;
+        }
+
+        /* Dark Mode Theme */
+        body[data-theme="dark"] {
+            --bg: #0F172A;
+            --surface: #1E293B;
+            --primary: #8B5CF6;
+            --primary-hover: #7C3AED;
+            --text: #F8FAFC;
+            --text-muted: #94A3B8;
+            --border: #334155;
+            --font-primary: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+            --radius-main: 12px;
+            --radius-btn: 8px;
+            --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --border-width: 1px;
+        }
+
+        /* IBM Carbon Theme */
+        body[data-theme="ibm"] {
+            --bg: #f4f4f4;
+            --surface: #ffffff;
+            --primary: #0f62fe;
+            --primary-hover: #0353e9;
+            --text: #161616;
+            --text-muted: #525252;
+            --border: #e0e0e0;
+            --font-primary: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
+            --radius-main: 0px;
+            --radius-btn: 0px;
+            --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05);
+            --border-width: 1px;
+        }
+
+        body[data-theme="ibm"] header {
+            border-bottom: 2px solid var(--primary);
+        }
+        body[data-theme="ibm"] .card {
+            border-color: #d1d1d1;
+        }
+        body[data-theme="ibm"] .btn {
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+        body[data-theme="ibm"] .btn:hover:not(:disabled) {
+            transform: none;
+        }
+        body[data-theme="ibm"] .btn-outline:hover:not(:disabled) {
+            transform: none;
+            background-color: #e8e8e8;
+        }
+        body[data-theme="ibm"] .input-field {
+            background-color: #f4f4f4;
+            border-color: transparent;
+            border-bottom: 1px solid #8d8d8d;
+        }
+        body[data-theme="ibm"] .input-field:focus {
+            border-color: var(--primary);
+            border-bottom-color: var(--primary);
+            box-shadow: inset 0 0 0 1px var(--primary);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-primary);
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: var(--border-width) solid var(--border);
+            border-radius: var(--radius-main);
+            box-shadow: var(--shadow-card);
+            transition: all 0.3s;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-radius: var(--radius-btn);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background-color: #EF4444;
+            color: white;
+        }
+        .btn-danger:hover:not(:disabled) {
+            background-color: #DC2626;
+        }
+
+        body[data-theme="duolingo"] .btn {
+            border-bottom: 4px solid var(--primary-hover);
+            text-transform: uppercase;
+        }
+        body[data-theme="duolingo"] .btn:active:not(:disabled) {
+            border-bottom-width: 0px;
+            transform: translateY(4px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text);
+            border: var(--border-width) solid var(--border);
+        }
+        .btn-outline:hover:not(:disabled) {
+            background-color: var(--bg);
+            transform: translateY(-2px);
+        }
+
+        .input-field {
+            width: 100%;
+            background-color: var(--bg);
+            border: var(--border-width) solid var(--border);
+            color: var(--text);
+            border-radius: var(--radius-btn);
+            padding: 0.75rem 1rem;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+        }
+
+        /* Header Switchers */
+        .control-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem;
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-btn);
+        }
+        .theme-icon-btn, .lang-btn {
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: calc(var(--radius-btn) * 0.75);
+            color: var(--text-muted);
+            background: transparent;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .theme-icon-btn {
+            width: 34px;
+            font-size: 0.95rem;
+        }
+        .lang-btn {
+            padding: 0 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .theme-icon-btn:hover, .lang-btn:hover {
+            color: var(--text);
+            background-color: var(--surface);
+            border-color: var(--border);
+        }
+        .theme-icon-btn.active, .lang-btn.active {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+        body[data-theme="ibm"] .theme-icon-btn,
+        body[data-theme="ibm"] .lang-btn {
+            border-radius: 0px;
+        }
+
+        /* Screens */
+        .screen { display: none; width: 100%; animation: fadeUp 0.4s ease-out forwards; }
+        .screen.active { display: block; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Canvas Tools */
+        .tool-btn {
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: var(--radius-btn);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tool-btn.active, .tool-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Rubric Hint Hover */
+        .rubric-hint {
+            display: none;
+            position: absolute;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            border-radius: var(--radius-btn);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 50;
+            width: 300px;
+            right: 0;
+            top: 100%;
+            margin-top: 0.5rem;
+            text-align: start;
+        }
+        [dir="ltr"] .rubric-hint {
+            left: 0;
+            right: auto;
+        }
+        .rubric-container:hover .rubric-hint {
+            display: block;
+        }
+
+        /* Loading Overlay */
+        #global-loader {
+            backdrop-filter: blur(4px);
+        }
+        
+        /* Custom spinner */
+        .loader-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border-left-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body data-theme="refero">
+
+    <!-- Global Loader -->
+    <div id="global-loader" class="fixed inset-0 bg-themeSurface/80 z-[100] flex flex-col gap-4 items-center justify-center hidden">
+        <div class="loader-spinner"></div>
+        <div class="text-xl font-bold text-themePrimary" data-i18n="pleaseWait">يرجى الانتظار...</div>
+    </div>
+
+    <!-- Header & Controls -->
+    <header class="sticky top-0 z-50 bg-themeSurface border-b border-themeBorder bg-opacity-90 backdrop-blur-md px-4 sm:px-6 py-3 sm:py-4 flex flex-wrap justify-between items-center gap-3">
+        <div class="flex items-center gap-3 font-bold text-lg sm:text-xl text-themeText cursor-pointer" onclick="app.resetToHome()">
+            <div class="w-8 h-8 bg-themePrimary text-white flex items-center justify-center text-sm shrink-0" style="border-radius: var(--radius-btn);">T</div>
+            <span data-i18n="brandTitle">اختبار تورانس</span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <!-- Theme Switcher (Icons) -->
+            <div id="theme-switcher" class="control-pill" role="group" aria-label="Theme Switcher">
+                <button type="button" class="theme-icon-btn active" data-theme-btn="refero" onclick="app.changeTheme('refero')" data-i18n-title="themeRefero" title="ثيم Refero (نظيف/عصري)" aria-label="Refero Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <button type="button" class="theme-icon-btn" data-theme-btn="duolingo" onclick="app.changeTheme('duolingo')" data-i18n-title="themeDuolingo" title="ثيم Duolingo (تفاعلي)" aria-label="Duolingo Theme">
+                    <i class="fa-solid fa-gamepad"></i>
+                </button>
+                <button type="button" class="theme-icon-btn" data-theme-btn="dark" onclick="app.changeTheme('dark')" data-i18n-title="themeDark" title="الوضع الليلي (Dark)" aria-label="Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button type="button" class="theme-icon-btn" data-theme-btn="ibm" onclick="app.changeTheme('ibm')" data-i18n-title="themeIbm" title="ثيم IBM" aria-label="IBM Theme">
+                    <!-- 4-square grid icon inspired by Microsoft's icon -->
+                    <svg viewBox="0 0 20 20" class="w-4 h-4" fill="currentColor" aria-hidden="true">
+                        <rect x="2" y="2" width="7.2" height="7.2"/>
+                        <rect x="10.8" y="2" width="7.2" height="7.2"/>
+                        <rect x="2" y="10.8" width="7.2" height="7.2"/>
+                        <rect x="10.8" y="10.8" width="7.2" height="7.2"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- Language Switcher -->
+            <div id="lang-switcher" class="control-pill" role="group" aria-label="Language Switcher">
+                <i class="fa-solid fa-globe text-xs text-themeTextMuted px-1.5 hidden sm:inline" aria-hidden="true"></i>
+                <button type="button" id="lang-btn-ar" class="lang-btn active" onclick="app.setLanguage('ar')">عربي</button>
+                <button type="button" id="lang-btn-en" class="lang-btn" onclick="app.setLanguage('en')">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-5xl mx-auto p-4 md:p-8 relative">
+        
+        <!-- ======================= -->
+        <!-- 1. HOME & ROLE SCREEN   -->
+        <!-- ======================= -->
+        <div id="screen-role" class="screen active text-center py-20">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-themeText" data-i18n="homeTitle">التفكير الإبداعي</h1>
+            <p class="text-lg text-themeTextMuted mb-12 max-w-2xl mx-auto" data-i18n="homeSubtitle">نظام متكامل لقياس القدرات الإبداعية وفق مقاييس تورانس (اللفظية والشكلية) مع لوحة تقييم احترافية ونظام طبقات رسم متقدم.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                <button class="btn flex-1 text-lg" onclick="app.showScreen('screen-student-intro')" data-i18n="enterStudent">دخول كطالب</button>
+                <button class="btn btn-outline flex-1 text-lg" onclick="app.showScreen('screen-teacher-login')" data-i18n="enterTeacher">دخول كمعلم</button>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- 2. STUDENT INTRO & INFO -->
+        <!-- ======================= -->
+        <div id="screen-student-intro" class="screen text-center py-12">
+            <div class="w-24 h-24 mx-auto bg-themePrimary text-white rounded-full flex items-center justify-center text-4xl mb-6"><i class="fa-solid fa-lightbulb"></i></div>
+            <h2 class="text-3xl font-bold mb-4 text-themeText" data-i18n="studentWelcomeTitle">مرحباً بك في الاختبار</h2>
+            <p class="text-themeTextMuted mb-8 max-w-2xl mx-auto text-lg leading-relaxed" data-i18n="studentWelcomeDesc">
+                سيتم تقييمك بناءً على غزارة أفكارك وتنوعها وندرتها. لا توجد إجابات خاطئة، أطلق العنان لخيالك!
+            </p>
+            <div class="card p-6 md:p-8 text-start max-w-2xl mx-auto">
+                <h3 class="text-xl font-bold mb-4 text-themePrimary" data-i18n="personalInfoTitle">بياناتك الشخصية:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-bold mb-2 text-themeText" data-i18n="fullNameLabel">الاسم الكامل</label>
+                        <input type="text" id="info-name" class="input-field" data-i18n-placeholder="fullNamePlaceholder" placeholder="أدخل اسمك الثلاثي" oninput="app.checkStudentInfo()">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-themeText" data-i18n="schoolLabel">المدرسة / الكلية</label>
+                        <input type="text" id="info-college" class="input-field" data-i18n-placeholder="schoolPlaceholder" placeholder="...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-themeText" data-i18n="ageLabel">العمر</label>
+                        <input type="number" id="info-age" class="input-field" data-i18n-placeholder="agePlaceholder" placeholder="مثال: 15">
+                    </div>
+                </div>
+                <button id="btn-start-test" class="btn w-full text-lg" disabled onclick="app.startTestFlow()" data-i18n="startTestBtn">ابدأ الاختبار الآن</button>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- INTERSTITIAL SCREEN     -->
+        <!-- ======================= -->
+        <div id="screen-section-intro" class="screen max-w-3xl mx-auto py-20 text-center">
+            <h2 id="sec-intro-title" class="text-4xl font-bold mb-6 text-themeText">عنوان القسم</h2>
+            <div class="card p-8 mb-8 text-start bg-blue-50/50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800">
+                <h3 class="text-xl font-bold text-themePrimary mb-4"><i class="fa-solid fa-circle-info me-2"></i><span data-i18n="instructionsHeading">التعليمات:</span></h3>
+                <p id="sec-intro-desc" class="text-themeText leading-relaxed text-lg whitespace-pre-wrap"></p>
+                <div class="mt-4 p-3 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-200 rounded-lg text-sm font-bold">
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i> <span data-i18n="noTimerNotice">لا يوجد مؤقت زمني هنا. خذ وقتك في القراءة واضغط "متابعة" عندما تكون مستعداً.</span>
+                </div>
+            </div>
+            <div class="flex gap-4 justify-center flex-wrap">
+                <button class="btn px-10 text-lg" onclick="app.finishCurrentTest()"><span data-i18n="continueBtn">متابعة</span> <i class="fa-solid fa-arrow-left ms-2" data-dir-arrow="forward"></i></button>
+                <button class="btn btn-danger text-lg" onclick="app.exitTest()"><i class="fa-solid fa-person-walking-arrow-right me-1"></i> <span data-i18n="exitTestBtn">خروج من الاختبار</span></button>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- 3. VERBAL TEST SCREEN   -->
+        <!-- ======================= -->
+        <div id="screen-verbal-test" class="screen max-w-4xl mx-auto">
+            <div class="card p-6 md:p-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-themeBorder pb-4 gap-4">
+                    <div>
+                        <span id="v-test-progress" class="text-sm font-bold text-themePrimary mb-1 block">القسم اللفظي</span>
+                        <h2 id="v-test-title" class="text-2xl font-bold text-themeText">عنوان الاختبار</h2>
+                    </div>
+                    <div class="flex gap-3 items-center">
+                        <button class="btn btn-outline border-red-200 text-red-500 text-sm px-3 py-1 hover:bg-red-50" onclick="app.exitTest()" data-i18n="exitShort">خروج</button>
+                        <div class="flex items-center gap-2 bg-themeBg px-4 py-2 rounded-lg border border-themeBorder">
+                            <i class="fa-regular fa-clock text-themeTextMuted"></i>
+                            <span id="v-test-timer" class="text-xl font-bold font-mono tracking-wider text-themeText">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 mb-8">
+                    <!-- Image Container (hidden by default if no URL) -->
+                    <div class="w-full md:w-1/3 bg-themeBg border border-themeBorder rounded-xl flex items-center justify-center p-4 min-h-[200px]" id="v-test-image">
+                        <!-- Image injected here -->
+                    </div>
+                    <div class="w-full md:w-2/3 flex flex-col justify-center transition-all duration-300" id="v-test-text-container">
+                        <div class="bg-themeBg p-5 rounded-xl border border-themeBorder">
+                            <h3 class="font-bold mb-2 text-themePrimary"><i class="fa-solid fa-circle-info me-2"></i><span data-i18n="questionInstructionsHeading">التعليمات الخاصة بالسؤال:</span></h3>
+                            <p id="v-test-desc" class="text-themeText leading-relaxed whitespace-pre-wrap"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <p class="text-sm font-bold text-themeTextMuted mb-4" data-i18n="verbalInputHint">اكتب أكبر عدد ممكن من الإجابات الفريدة (اضغط Enter للانتقال للحقل التالي):</p>
+                    <div id="v-inputs-container" class="space-y-3">
+                        <!-- 25 Inputs -->
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-4 border-t border-themeBorder">
+                    <button class="btn px-8 text-lg" onclick="app.finishCurrentTest()"><span data-i18n="saveAndContinueBtn">حفظ ومتابعة</span> <i class="fa-solid fa-arrow-left ms-2" data-dir-arrow="forward"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- 4. FIGURAL TEST SCREEN  -->
+        <!-- ======================= -->
+        <div id="screen-figural-test" class="screen max-w-4xl mx-auto">
+            <div class="card p-6 md:p-8">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b border-themeBorder pb-4 gap-4">
+                    <div>
+                        <span id="f-test-progress" class="text-sm font-bold text-themePrimary mb-1 block">القسم الشكلي</span>
+                        <h2 id="f-test-title" class="text-2xl font-bold text-themeText">عنوان الاختبار</h2>
+                    </div>
+                    <div class="flex gap-3 items-center">
+                        <button class="btn btn-outline border-red-200 text-red-500 text-sm px-3 py-1 hover:bg-red-50" onclick="app.exitTest()" data-i18n="exitShort">خروج</button>
+                        <div class="flex items-center gap-2 bg-themeBg px-4 py-2 rounded-lg border border-themeBorder">
+                            <i class="fa-regular fa-clock text-themeTextMuted"></i>
+                            <span id="f-test-timer" class="text-xl font-bold font-mono tracking-wider text-themeText">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-themeBg p-4 rounded-xl border border-themeBorder mb-6">
+                    <p id="f-test-desc" class="text-themeText leading-relaxed font-medium whitespace-pre-wrap"></p>
+                </div>
+
+                <!-- Dual Canvas -->
+                <div class="border-2 border-themeBorder rounded-xl overflow-hidden mb-6 bg-white shadow-inner relative w-full h-[500px]" id="canvas-container">
+                    
+                    <div class="absolute top-4 end-4 bg-white/90 backdrop-blur p-2 rounded-lg border border-gray-200 shadow-sm flex flex-col gap-2 z-30 text-gray-800">
+                        <button class="tool-btn active" id="tool-pen" onclick="drawingApp.setTool('pen')" data-i18n-title="toolPenTitle" title="قلم"><i class="fa-solid fa-pen"></i></button>
+                        <button class="tool-btn" id="tool-eraser" onclick="drawingApp.setTool('eraser')" data-i18n-title="toolEraserTitle" title="ممحاة تمسح رسمك فقط"><i class="fa-solid fa-eraser"></i></button>
+                        <input type="color" id="tool-color" value="#000000" class="w-10 h-10 p-0 border-0 rounded cursor-pointer mt-1" data-i18n-title="toolColorTitle" title="لون القلم" onchange="drawingApp.setColor(this.value)">
+                        <input type="range" id="tool-size" min="1" max="20" value="3" class="mt-2 w-10" orient="vertical" data-i18n-title="toolSizeTitle" title="حجم القلم" onchange="drawingApp.setSize(this.value)">
+                        <div class="h-px bg-gray-200 my-1"></div>
+                        <button class="tool-btn text-blue-600" id="tool-undo" onclick="drawingApp.undo()" data-i18n-title="toolUndoTitle" title="تراجع"><i class="fa-solid fa-rotate-left"></i></button>
+                        <button class="tool-btn text-red-600" id="tool-clear" onclick="drawingApp.clearStudent()" data-i18n-title="toolClearTitle" title="مسح الكل (رسوماتك فقط)"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                    
+                    <canvas id="bg-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none z-10"></canvas>
+                    <canvas id="drawing-canvas" class="absolute top-0 left-0 w-full h-full z-20 cursor-crosshair touch-none"></canvas>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block font-bold text-themeText mb-2" data-i18n="figuralTitlesLabel">عناوين أفكارك (أضف عنواناً لكل رسمة/شكل أكملته):</label>
+                    <textarea id="f-test-titles" class="input-field min-h-[100px]" data-i18n-placeholder="figuralTitlesPlaceholder" placeholder="مثال: 1- وجه إنسان، 2- سيارة، 3- شجرة..."></textarea>
+                </div>
+
+                <div class="flex justify-end pt-4 border-t border-themeBorder">
+                    <button class="btn px-8 text-lg" onclick="app.finishCurrentTest()"><span data-i18n="saveAndContinueBtn">حفظ ومتابعة</span> <i class="fa-solid fa-arrow-left ms-2" data-dir-arrow="forward"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- 5. TEST COMPLETE SCREEN -->
+        <!-- ======================= -->
+        <div id="screen-complete" class="screen text-center py-20">
+            <div class="w-24 h-24 mx-auto bg-green-500 text-white rounded-full flex items-center justify-center text-4xl mb-6 shadow-lg"><i class="fa-solid fa-check"></i></div>
+            <h2 class="text-4xl font-bold mb-4 text-themeText" data-i18n="testCompleteTitle">تم إنهاء الاختبار بنجاح!</h2>
+            <p class="text-themeTextMuted mb-12 text-lg" data-i18n="testCompleteDesc">تم تسجيل كافة إجاباتك والوقت المستغرق بدقة. يرجى إبلاغ المعلم ليقوم بالتقييم وإصدار الشهادة.</p>
+            <button class="btn btn-outline text-lg" onclick="app.resetToHome()" data-i18n="backToHomeBtn">العودة للرئيسية</button>
+        </div>
+
+        <!-- ======================= -->
+        <!-- 6. TEACHER LOGIN SCREEN -->
+        <!-- ======================= -->
+        <div id="screen-teacher-login" class="screen max-w-md mx-auto py-20">
+            <div class="card p-8">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 mx-auto bg-themePrimary text-white rounded-xl flex items-center justify-center text-2xl mb-4"><i class="fa-solid fa-user-tie"></i></div>
+                    <h2 class="text-2xl font-bold text-themeText" data-i18n="supervisorLoginTitle">تسجيل دخول المشرف</h2>
+                </div>
+                <div class="space-y-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-themeText" data-i18n="usernameLabel">اسم المستخدم</label>
+                        <input type="text" id="t-login-user" class="input-field" placeholder="admin">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-1 text-themeText" data-i18n="passwordLabel">كلمة المرور</label>
+                        <input type="password" id="t-login-pass" class="input-field" placeholder="123">
+                    </div>
+                    <p id="t-login-err" class="text-red-500 text-sm hidden font-bold" data-i18n="loginErrorMsg">بيانات الدخول خاطئة!</p>
+                </div>
+                <button class="btn w-full" onclick="app.teacherLogin()" data-i18n="loginSubmitBtn">دخول للوحة التحكم</button>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- 7. TEACHER DASHBOARD    -->
+        <!-- ======================= -->
+        <div id="screen-teacher-dash" class="screen">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+                <div>
+                    <h2 class="text-3xl font-bold text-themeText mb-2" data-i18n="teacherDashTitle">لوحة المعلم</h2>
+                    <p class="text-themeTextMuted" data-i18n="teacherDashSubtitle">إدارة تقييمات الطلاب وإعدادات الاختبار</p>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <button class="btn bg-blue-600 text-white" onclick="app.showManageTests()"><i class="fa-solid fa-pen-to-square me-1"></i> <span data-i18n="manageStructureBtn">إدارة بنية الاختبار (الأسئلة والفواصل)</span></button>
+                    <button class="btn btn-outline" onclick="app.resetToHome()" data-i18n="logoutBtn">خروج</button>
+                </div>
+            </div>
+            
+            <!-- Data Management Tools -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button class="btn bg-gray-800 text-white text-sm" onclick="app.exportDataJson()"><i class="fa-solid fa-download me-1"></i> <span data-i18n="backupJsonBtn">نسخ احتياطي (JSON)</span></button>
+                <button class="btn btn-danger text-sm" onclick="app.deleteAllSubmissions()"><i class="fa-solid fa-trash me-1"></i> <span data-i18n="deleteAllBtn">مسح جميع الإجابات والبيانات</span></button>
+            </div>
+
+            <div class="card p-6">
+                <h3 class="text-xl font-bold text-themeText mb-4" data-i18n="recordedSubsTitle">تقييمات الطلاب المسجلة</h3>
+                <div id="dash-empty" class="text-center py-10 text-themeTextMuted hidden" data-i18n="noSubmissionsMsg">لا توجد اختبارات مسجلة حالياً.</div>
+                <div id="dash-list" class="space-y-4">
+                    <!-- Student list -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- 8. TEACHER TESTS MANAGE -->
+        <!-- ======================= -->
+        <div id="screen-teacher-manage" class="screen">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6 border-b border-themeBorder pb-4">
+                <h2 class="text-2xl font-bold text-themeText"><i class="fa-solid fa-pen-to-square me-2"></i><span data-i18n="manageTitle">هيكلة الاختبار (أسئلة وفواصل)</span></h2>
+                <div class="flex gap-2 flex-wrap">
+                    <button class="btn btn-outline text-sm border-blue-500 text-blue-600" onclick="app.autoTranslateManageFields()"><i class="fa-solid fa-language me-1"></i> <span data-i18n="autoTranslateBtn">ترجمة الأسئلة للإنجليزية تلقائياً</span></button>
+                    <button class="btn btn-outline text-sm" onclick="app.showScreen('screen-teacher-dash')" data-i18n="cancelChangesBtn">إلغاء والتراجع</button>
+                    <button class="btn bg-green-600 text-white text-sm" onclick="app.saveManagedTests()"><i class="fa-solid fa-save me-1"></i> <span data-i18n="saveAllChangesBtn">حفظ كافة التعديلات</span></button>
+                </div>
+            </div>
+
+            <p class="text-themeTextMuted mb-6" data-i18n="manageDesc">يمكنك هنا هندسة مسار الاختبار بإضافة أسئلة أو إضافة (فواصل تعليمات) لإيقاف المؤقت وعرض تعليمات للطالب قبل الانتقال للسؤال التالي.</p>
+            
+            <div id="manage-tests-container" class="space-y-8">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- 9. TEACHER EVALUATION   -->
+        <!-- ======================= -->
+        <div id="screen-teacher-eval" class="screen">
+            <button class="btn btn-outline mb-6 text-sm" onclick="app.showScreen('screen-teacher-dash')"><i class="fa-solid fa-arrow-right me-2" data-dir-arrow="back"></i> <span data-i18n="backToListBtn">عودة للقائمة</span></button>
+            
+            <div class="card p-6 md:p-8 mb-8 relative">
+                <h2 id="eval-student-name" class="text-3xl font-bold text-themeText mb-2">اسم الطالب</h2>
+                <div class="flex gap-4 text-themeTextMuted text-sm border-b border-themeBorder pb-6 mb-6">
+                    <span id="eval-student-school"><i class="fa-solid fa-school me-1"></i> مدرسة</span>
+                    <span id="eval-student-date"><i class="fa-regular fa-calendar me-1"></i> تاريخ</span>
+                </div>
+
+                <div id="eval-tests-container" class="space-y-12">
+                    <!-- Tests to evaluate -->
+                </div>
+
+                <div class="mt-12 pt-8 border-t-2 border-themePrimary text-end">
+                    <h3 class="text-xl font-bold text-themeText mb-4" data-i18n="finalEvalTitle">إصدار التقييم النهائي</h3>
+                    <p class="text-themeTextMuted mb-6" data-i18n="finalEvalDesc">تأكد من رصد الدرجات لكل قسم أعلاه للطلاقة والمرونة والأصالة والإفاضة.</p>
+                    <button class="btn px-10 text-lg bg-green-600 text-white" onclick="app.generateCertificate()">
+                        <i class="fa-solid fa-award me-2"></i> <span data-i18n="issueCertBtn">إصدار الشهادة واعتماد النتيجة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================= -->
+        <!-- 10. CERTIFICATE SCREEN  -->
+        <!-- ======================= -->
+        <div id="screen-certificate" class="screen">
+            <div class="flex justify-between items-center mb-6">
+                <button class="btn btn-outline" onclick="app.showScreen('screen-teacher-dash')" data-i18n="backToDashBtn">عودة للوحة</button>
+                <button class="btn bg-blue-600 text-white" onclick="app.downloadCertificate()">
+                    <i class="fa-solid fa-download me-2"></i> <span data-i18n="downloadPngBtn">تحميل (PNG)</span>
+                </button>
+            </div>
+
+            <!-- The Certificate Element -->
+            <div id="certificate-node" class="card p-10 relative overflow-hidden" style="background: white; border: 8px solid #f3f4f6; color: #111;">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-yellow-100 rounded-full blur-3xl -z-10 opacity-50 transform translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-100 rounded-full blur-3xl -z-10 opacity-50 transform -translate-x-1/2 translate-y-1/2"></div>
+                
+                <div class="text-center border-b-2 border-gray-100 pb-8 mb-8">
+                    <i class="fa-solid fa-award text-5xl text-yellow-500 mb-4"></i>
+                    <h1 class="text-4xl font-bold text-gray-800 mb-2 font-serif" data-i18n="certTitle">شهادة التفكير الإبداعي</h1>
+                    <p class="text-gray-500 text-lg" data-i18n="certSubtitle">اختبار تورانس اللفظي والشكلي</p>
+                </div>
+                
+                <div class="mb-10 text-center">
+                    <p class="text-xl text-gray-600 mb-2" data-i18n="certAttest1">تشهد منصة التقييم بأن الطالب/ـة:</p>
+                    <h2 id="cert-name" class="text-4xl font-bold text-gray-900 mb-4 text-themePrimary">اسم الطالب</h2>
+                    <p class="text-lg text-gray-600" data-i18n="certAttest2">قد أتم الاختبار الإبداعي بنجاح وحصل على التقييم التالي:</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-10 items-center justify-center mb-10">
+                    <div class="w-full md:w-1/2 max-w-sm">
+                        <canvas id="cert-chart"></canvas>
+                    </div>
+                    <div class="w-full md:w-1/2 grid grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 text-center">
+                            <div class="text-gray-500 text-sm font-bold mb-1" data-i18n="fluencyShort">الطلاقة</div>
+                            <div id="cert-val-fluency" class="text-2xl font-bold text-blue-600">0</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 text-center">
+                            <div class="text-gray-500 text-sm font-bold mb-1" data-i18n="flexibilityShort">المرونة</div>
+                            <div id="cert-val-flexibility" class="text-2xl font-bold text-green-600">0</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 text-center">
+                            <div class="text-gray-500 text-sm font-bold mb-1" data-i18n="originalityShort">الأصالة</div>
+                            <div id="cert-val-originality" class="text-2xl font-bold text-purple-600">0</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 text-center">
+                            <div class="text-gray-500 text-sm font-bold mb-1" data-i18n="elaborationShort">الإفاضة</div>
+                            <div id="cert-val-elaboration" class="text-2xl font-bold text-orange-600">0</div>
+                        </div>
+                        <div class="col-span-2 bg-gray-900 p-4 rounded-xl text-center text-white mt-2">
+                            <div class="text-gray-300 text-sm font-bold mb-1" data-i18n="totalScoreLabel">المجموع الكلي</div>
+                            <div id="cert-val-total" class="text-4xl font-bold">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-end border-t-2 border-gray-100 pt-6 mt-10">
+                    <div class="text-start">
+                        <div class="font-bold text-gray-800" data-i18n="evaluatorSigLabel">توقيع المقيّم:</div>
+                        <div class="text-gray-500 font-serif italic mt-2">Torrance Evaluator</div>
+                    </div>
+                    <div class="text-end text-sm text-gray-400">
+                        <span data-i18n="issueDateLabel">تاريخ الإصدار:</span> <span id="cert-date"></span><br>
+                        <span data-i18n="docIdLabel">معرّف الوثيقة:</span> <span id="cert-id" class="font-mono"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FIREBASE & MAIN LOGIC -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-app.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, getDocs, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.1.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAwzWz8l_mHb2VItqCtWg39KefeuicpLTI",
+            authDomain: "lms2-b0344.firebaseapp.com",
+            projectId: "lms2-b0344",
+            storageBucket: "lms2-b0344.firebasestorage.app",
+            messagingSenderId: "523131574838",
+            appId: "1:523131574838:web:9d54c41e421f99bed41697",
+            measurementId: "G-7DL60CLHWF"
+        };
+
+        const firebaseApp = initializeApp(firebaseConfig);
+        const db = getFirestore(firebaseApp);
+
+        // ==========================================
+        // INTERNATIONALIZATION (AR / EN)
+        // ==========================================
+        const I18N = {
+            ar: {
+                pageTitle: "اختبار تورانس للتفكير الإبداعي | النسخة الاحترافية",
+                pleaseWait: "يرجى الانتظار...",
+                brandTitle: "اختبار تورانس",
+                themeRefero: "ثيم Refero (نظيف/عصري)",
+                themeDuolingo: "ثيم Duolingo (تفاعلي)",
+                themeDark: "الوضع الليلي (Dark)",
+                themeIbm: "ثيم IBM (احترافي)",
+                homeTitle: "التفكير الإبداعي",
+                homeSubtitle: "نظام متكامل لقياس القدرات الإبداعية وفق مقاييس تورانس (اللفظية والشكلية) مع لوحة تقييم احترافية ونظام طبقات رسم متقدم.",
+                enterStudent: "دخول كطالب",
+                enterTeacher: "دخول كمعلم",
+                studentWelcomeTitle: "مرحباً بك في الاختبار",
+                studentWelcomeDesc: "سيتم تقييمك بناءً على غزارة أفكارك وتنوعها وندرتها. لا توجد إجابات خاطئة، أطلق العنان لخيالك!",
+                personalInfoTitle: "بياناتك الشخصية:",
+                fullNameLabel: "الاسم الكامل",
+                fullNamePlaceholder: "أدخل اسمك الثلاثي",
+                schoolLabel: "المدرسة / الكلية",
+                schoolPlaceholder: "...",
+                ageLabel: "العمر",
+                agePlaceholder: "مثال: 15",
+                startTestBtn: "ابدأ الاختبار الآن",
+                instructionsHeading: "التعليمات:",
+                noTimerNotice: "لا يوجد مؤقت زمني هنا. خذ وقتك في القراءة واضغط \"متابعة\" عندما تكون مستعداً.",
+                continueBtn: "متابعة",
+                exitTestBtn: "خروج من الاختبار",
+                exitShort: "خروج",
+                questionInstructionsHeading: "التعليمات الخاصة بالسؤال:",
+                verbalInputHint: "اكتب أكبر عدد ممكن من الإجابات الفريدة (اضغط Enter للانتقال للحقل التالي):",
+                saveAndContinueBtn: "حفظ ومتابعة",
+                questionProgress: (curr, total) => `سؤال: ${curr} من ${total}`,
+                ideaPlaceholder: (i) => `فكرة ${i}...`,
+                testImageAlt: "صورة الاختبار",
+                toolPenTitle: "قلم",
+                toolEraserTitle: "ممحاة تمسح رسمك فقط",
+                toolColorTitle: "لون القلم",
+                toolSizeTitle: "حجم القلم",
+                toolUndoTitle: "تراجع",
+                toolClearTitle: "مسح الكل (رسوماتك فقط)",
+                figuralTitlesLabel: "عناوين أفكارك (أضف عنواناً لكل رسمة/شكل أكملته):",
+                figuralTitlesPlaceholder: "مثال: 1- وجه إنسان، 2- سيارة، 3- شجرة...",
+                testCompleteTitle: "تم إنهاء الاختبار بنجاح!",
+                testCompleteDesc: "تم تسجيل كافة إجاباتك والوقت المستغرق بدقة. يرجى إبلاغ المعلم ليقوم بالتقييم وإصدار الشهادة.",
+                backToHomeBtn: "العودة للرئيسية",
+                supervisorLoginTitle: "تسجيل دخول المشرف",
+                usernameLabel: "اسم المستخدم",
+                passwordLabel: "كلمة المرور",
+                loginErrorMsg: "بيانات الدخول خاطئة!",
+                loginSubmitBtn: "دخول للوحة التحكم",
+                teacherDashTitle: "لوحة المعلم",
+                teacherDashSubtitle: "إدارة تقييمات الطلاب وإعدادات الاختبار",
+                manageStructureBtn: "إدارة بنية الاختبار (الأسئلة والفواصل)",
+                logoutBtn: "خروج",
+                backupJsonBtn: "نسخ احتياطي (JSON)",
+                deleteAllBtn: "مسح جميع الإجابات والبيانات",
+                recordedSubsTitle: "تقييمات الطلاب المسجلة",
+                noSubmissionsMsg: "لا توجد اختبارات مسجلة حالياً.",
+                unspecified: "غير محدد",
+                evaluatedBadge: "مقيَّم",
+                pendingBadge: "بانتظار التقييم",
+                openBtn: "فتح",
+                deleteStudentTitle: "حذف الطالب",
+                dbConnectionError: "حدث خطأ في الاتصال بقاعدة البيانات. تأكد من إعدادات Firebase وصلاحيات Firestore.",
+                manageTitle: "هيكلة الاختبار (أسئلة وفواصل)",
+                cancelChangesBtn: "إلغاء والتراجع",
+                saveAllChangesBtn: "حفظ كافة التعديلات",
+                manageDesc: "يمكنك هنا هندسة مسار الاختبار بإضافة أسئلة أو إضافة (فواصل تعليمات) لإيقاف المؤقت وعرض تعليمات للطالب قبل الانتقال للسؤال التالي.",
+                verbalSectionHeading: "القسم اللفظي",
+                figuralSectionHeading: "القسم الشكلي",
+                moveUpTitle: "تحريك لأعلى",
+                moveDownTitle: "تحريك لأسفل",
+                deleteTitle: "حذف",
+                instructionBreakBadge: "فاصل تعليمات (بدون مؤقت)",
+                titleArLabel: "العنوان (بالعربية)",
+                titleEnLabel: "العنوان (بالإنجليزية - اختياري)",
+                textInstrArLabel: "النص / التعليمات (بالعربية)",
+                textInstrEnLabel: "النص / التعليمات (بالإنجليزية - اختياري)",
+                timerTypeLabel: "نوع المؤقت",
+                timerUpOption: "تصاعدي (مفتوح الوقت)",
+                timerDownOption: "تنازلي (ينتهي السؤال عند الصفر)",
+                timerDurationLabel: "الوقت المخصص (بالثواني)",
+                instrArLabel: "التعليمات أو النص التوضيحي (بالعربية)",
+                instrEnLabel: "التعليمات أو النص التوضيحي (بالإنجليزية - اختياري)",
+                extImageUrlLabel: "رابط صورة خارجية URL (اختياري)",
+                extImageHint: "إذا تُرك الحقل فارغاً، لن يتم عرض أي صورة للطالب في هذا السؤال، وسيأخذ النص مساحة الشاشة كاملة.",
+                addVerbalQuestionBtn: "إضافة سؤال نصي (لفظي)",
+                addInstructionBreakBtn: "إضافة فاصل تعليمات",
+                bgImageHeading: "إدراج صورة كخلفية (اختياري)",
+                imgUrlPlaceholder: "رابط الصورة (URL)",
+                insertUrlBtn: "إدراج الرابط",
+                orFromDevice: "أو من جهازك",
+                bgImageTip: "تلميح: يمكنك إدراج صورة ثم إكمال الرسم فوقها باستخدام أدوات الرسم أدناه.",
+                teacherBaseCanvasLabel: "رسمة المعلم الأساسية (تظهر للطالب كخلفية مقفلة لا يمكن مسحها)",
+                shapeSquare: "مربع",
+                shapeCircle: "دائرة",
+                shapeLine: "خط",
+                clearCanvasBtn: "مسح اللوحة",
+                addFiguralQuestionBtn: "إضافة سؤال رسم (شكلي)",
+                backToListBtn: "عودة للقائمة",
+                finalEvalTitle: "إصدار التقييم النهائي",
+                finalEvalDesc: "تأكد من رصد الدرجات لكل قسم أعلاه للطلاقة والمرونة والأصالة والإفاضة.",
+                issueCertBtn: "إصدار الشهادة واعتماد النتيجة",
+                noAnswerMsg: "لم يجب الطالب على هذا القسم",
+                showRubricBtn: "عرض مفتاح التقييم",
+                attachedTitlesLabel: "العناوين المرفقة:",
+                untitled: "بدون عنوان",
+                fluencyLabel: "الطلاقة (Fluency)",
+                flexibilityLabel: "المرونة (Flexibility)",
+                originalityLabel: "الأصالة (Originality)",
+                elaborationLabel: "الإفاضة (Elaboration)",
+                scorePlaceholder: "الدرجة",
+                fluencyShort: "الطلاقة",
+                flexibilityShort: "المرونة",
+                originalityShort: "الأصالة",
+                elaborationShort: "الإفاضة",
+                backToDashBtn: "عودة للوحة",
+                downloadPngBtn: "تحميل (PNG)",
+                certTitle: "شهادة التفكير الإبداعي",
+                certSubtitle: "اختبار تورانس اللفظي والشكلي",
+                certAttest1: "تشهد منصة التقييم بأن الطالب/ـة:",
+                certAttest2: "قد أتم الاختبار الإبداعي بنجاح وحصل على التقييم التالي:",
+                totalScoreLabel: "المجموع الكلي",
+                evaluatorSigLabel: "توقيع المقيّم:",
+                issueDateLabel: "تاريخ الإصدار:",
+                docIdLabel: "معرّف الوثيقة:",
+                chartScoreLabel: "الدرجات",
+                timeFormat: (m, s) => `${m}د ${s}ث`,
+                confirmExitTest: "هل أنت متأكد من الخروج من الاختبار نهائياً؟ سيتم فقدان جميع إجاباتك ولن يتم حفظها.",
+                alertNoQuestions: "لا توجد أسئلة في هذا الاختبار.",
+                alertTimeUp: "انتهى الوقت المخصص لهذا السؤال! سيتم نقلك تلقائياً للسؤال التالي.",
+                alertSubmitError: "حدث خطأ أثناء حفظ الإجابات. يرجى التأكد من اتصالك بالإنترنت.",
+                alertNoExportData: "لا توجد بيانات أو تقييمات حالياً لتصديرها.",
+                confirmDeleteAll: "تحذير خطير: هل أنت متأكد من مسح جميع بيانات الطلاب والتقييمات نهائياً من قاعدة البيانات؟ لا يمكن التراجع عن هذه الخطوة!",
+                alertDeleteAllSuccess: "تم حذف البيانات بنجاح من قاعدة البيانات.",
+                alertDeleteAllError: "حدث خطأ أثناء عملية الحذف.",
+                confirmDeleteStudent: "هل أنت متأكد من حذف هذا الطالب نهائياً؟",
+                alertDeleteStudentError: "حدث خطأ أثناء حذف الطالب.",
+                alertCorsSaveBase: "تنبيه: تعذر حفظ الصورة المدرجة من الرابط بسبب قيود الأمان (CORS) للموقع المصدر. يرجى مسح اللوحة ورفع الصورة من جهازك بدلاً من الرابط.",
+                confirmDeleteItem: "هل أنت متأكد من الحذف؟",
+                alertEnterImgUrl: "الرجاء إدخال رابط الصورة أولاً",
+                alertCorsImgLoad: "فشل تحميل الصورة من الرابط. قد يكون الموقع يمنع استخدام الصورة (CORS). يفضل تحميل الصورة على جهازك أولاً ثم رفعها عبر الخيار الآخر.",
+                alertSaveConfigError: "حدث خطأ أثناء مزامنة وحفظ الإعدادات. قد تكون بعض الصور من روابط خارجية تمنع الحفظ (CORS). حاول مسح اللوحة ورفع الصور من جهازك.",
+                alertSaveEvalError: "حدث خطأ أثناء حفظ التقييم في Firebase.",
+                autoTranslateBtn: "ترجمة الأسئلة للإنجليزية تلقائياً",
+                autoTranslateDone: "تمت تعبئة الحقول الإنجليزية الفارغة بنجاح."
+            },
+            en: {
+                pageTitle: "Torrance Tests of Creative Thinking | Pro Edition",
+                pleaseWait: "Please wait...",
+                brandTitle: "Torrance Test",
+                themeRefero: "Refero Theme (Clean/Modern)",
+                themeDuolingo: "Duolingo Theme (Interactive)",
+                themeDark: "Dark Mode",
+                themeIbm: "IBM Theme (Enterprise)",
+                homeTitle: "Creative Thinking",
+                homeSubtitle: "An integrated platform for measuring creative abilities using Torrance scales (Verbal & Figural), featuring a professional evaluation dashboard and a layered drawing studio.",
+                enterStudent: "Enter as Student",
+                enterTeacher: "Enter as Teacher",
+                studentWelcomeTitle: "Welcome to the Assessment",
+                studentWelcomeDesc: "You will be evaluated on the fluency, flexibility, originality, and elaboration of your ideas. There are no wrong answers—let your imagination run free!",
+                personalInfoTitle: "Personal Information:",
+                fullNameLabel: "Full Name",
+                fullNamePlaceholder: "Enter your full name",
+                schoolLabel: "School / College",
+                schoolPlaceholder: "e.g., Central High School",
+                ageLabel: "Age",
+                agePlaceholder: "e.g., 15",
+                startTestBtn: "Start Test Now",
+                instructionsHeading: "Instructions:",
+                noTimerNotice: "There is no timer here. Take your time reading and click \"Continue\" when you are ready.",
+                continueBtn: "Continue",
+                exitTestBtn: "Exit Test",
+                exitShort: "Exit",
+                questionInstructionsHeading: "Question Instructions:",
+                verbalInputHint: "Write as many unique responses as possible (press Enter to move to the next field):",
+                saveAndContinueBtn: "Save & Continue",
+                questionProgress: (curr, total) => `Question: ${curr} of ${total}`,
+                ideaPlaceholder: (i) => `Idea ${i}...`,
+                testImageAlt: "Test stimulus image",
+                toolPenTitle: "Pen",
+                toolEraserTitle: "Eraser (erases your drawing only)",
+                toolColorTitle: "Pen color",
+                toolSizeTitle: "Brush size",
+                toolUndoTitle: "Undo",
+                toolClearTitle: "Clear all (your drawing only)",
+                figuralTitlesLabel: "Titles of your ideas (add a title for each drawing/shape you completed):",
+                figuralTitlesPlaceholder: "Example: 1- Human face, 2- Car, 3- Tree...",
+                testCompleteTitle: "Test Completed Successfully!",
+                testCompleteDesc: "All your answers and elapsed times have been accurately recorded. Please inform your teacher to evaluate your submission and issue your certificate.",
+                backToHomeBtn: "Back to Home",
+                supervisorLoginTitle: "Supervisor Login",
+                usernameLabel: "Username",
+                passwordLabel: "Password",
+                loginErrorMsg: "Invalid login credentials!",
+                loginSubmitBtn: "Login to Dashboard",
+                teacherDashTitle: "Teacher Dashboard",
+                teacherDashSubtitle: "Manage student evaluations and test structure",
+                manageStructureBtn: "Manage Test Structure (Questions & Breaks)",
+                logoutBtn: "Logout",
+                backupJsonBtn: "Backup (JSON)",
+                deleteAllBtn: "Delete All Submissions & Data",
+                recordedSubsTitle: "Recorded Student Submissions",
+                noSubmissionsMsg: "No recorded submissions at the moment.",
+                unspecified: "Unspecified",
+                evaluatedBadge: "Evaluated",
+                pendingBadge: "Pending Evaluation",
+                openBtn: "Open",
+                deleteStudentTitle: "Delete student",
+                dbConnectionError: "Database connection error. Please check your Firebase configuration and Firestore permissions.",
+                manageTitle: "Test Structure (Questions & Breaks)",
+                cancelChangesBtn: "Cancel & Discard",
+                saveAllChangesBtn: "Save All Changes",
+                manageDesc: "Design your test flow by adding questions or instruction breaks to pause the timer and show instructions before moving to the next question.",
+                verbalSectionHeading: "Verbal Section",
+                figuralSectionHeading: "Figural Section",
+                moveUpTitle: "Move up",
+                moveDownTitle: "Move down",
+                deleteTitle: "Delete",
+                instructionBreakBadge: "Instruction Break (No Timer)",
+                titleArLabel: "Title (Arabic)",
+                titleEnLabel: "Title (English - optional)",
+                textInstrArLabel: "Text / Instructions (Arabic)",
+                textInstrEnLabel: "Text / Instructions (English - optional)",
+                timerTypeLabel: "Timer Type",
+                timerUpOption: "Count Up (Open time)",
+                timerDownOption: "Countdown (Auto-advance at zero)",
+                timerDurationLabel: "Allocated Time (seconds)",
+                instrArLabel: "Instructions / Description (Arabic)",
+                instrEnLabel: "Instructions / Description (English - optional)",
+                extImageUrlLabel: "External Image URL (optional)",
+                extImageHint: "If left blank, no image will be shown for this question and the text will span full width.",
+                addVerbalQuestionBtn: "Add Verbal Question",
+                addInstructionBreakBtn: "Add Instruction Break",
+                bgImageHeading: "Insert Background Image (optional)",
+                imgUrlPlaceholder: "Image URL",
+                insertUrlBtn: "Insert URL",
+                orFromDevice: "or from your device",
+                bgImageTip: "Tip: You can insert an image and then draw on top of it using the drawing canvas below.",
+                teacherBaseCanvasLabel: "Teacher Base Drawing (shown to student as a locked, non-erasable background)",
+                shapeSquare: "Square",
+                shapeCircle: "Circle",
+                shapeLine: "Line",
+                clearCanvasBtn: "Clear Canvas",
+                addFiguralQuestionBtn: "Add Figural Question",
+                backToListBtn: "Back to List",
+                finalEvalTitle: "Issue Final Evaluation",
+                finalEvalDesc: "Make sure you have entered scores for Fluency, Flexibility, Originality, and Elaboration above.",
+                issueCertBtn: "Issue Certificate & Approve Score",
+                noAnswerMsg: "Student did not answer this section",
+                showRubricBtn: "Show Scoring Rubric",
+                attachedTitlesLabel: "Attached Titles:",
+                untitled: "Untitled",
+                fluencyLabel: "Fluency",
+                flexibilityLabel: "Flexibility",
+                originalityLabel: "Originality",
+                elaborationLabel: "Elaboration",
+                scorePlaceholder: "Score",
+                fluencyShort: "Fluency",
+                flexibilityShort: "Flexibility",
+                originalityShort: "Originality",
+                elaborationShort: "Elaboration",
+                backToDashBtn: "Back to Dashboard",
+                downloadPngBtn: "Download (PNG)",
+                certTitle: "Certificate of Creative Thinking",
+                certSubtitle: "Torrance Verbal & Figural Test",
+                certAttest1: "This evaluation platform certifies that:",
+                certAttest2: "has successfully completed the creative thinking test with the following scores:",
+                totalScoreLabel: "Total Score",
+                evaluatorSigLabel: "Evaluator Signature:",
+                issueDateLabel: "Issue Date:",
+                docIdLabel: "Document ID:",
+                chartScoreLabel: "Scores",
+                timeFormat: (m, s) => `${m}m ${s}s`,
+                confirmExitTest: "Are you sure you want to exit the test? All your answers will be lost and will not be saved.",
+                alertNoQuestions: "There are no questions in this test.",
+                alertTimeUp: "Time is up for this question! You will be moved automatically to the next question.",
+                alertSubmitError: "An error occurred while saving your responses. Please check your internet connection.",
+                alertNoExportData: "There are currently no submissions or evaluations to export.",
+                confirmDeleteAll: "Warning: Are you sure you want to permanently delete all student submissions and evaluations from the database? This cannot be undone!",
+                alertDeleteAllSuccess: "Data deleted successfully from the database.",
+                alertDeleteAllError: "An error occurred while deleting the data.",
+                confirmDeleteStudent: "Are you sure you want to permanently delete this student submission?",
+                alertDeleteStudentError: "An error occurred while deleting the student.",
+                alertCorsSaveBase: "Notice: Could not save the URL image due to source website CORS security restrictions. Please clear the canvas and upload the image from your device instead.",
+                confirmDeleteItem: "Are you sure you want to delete this item?",
+                alertEnterImgUrl: "Please enter an image URL first.",
+                alertCorsImgLoad: "Failed to load the image from the URL. The source server may block cross-origin access (CORS). Try downloading the image and uploading it from your device.",
+                alertSaveConfigError: "An error occurred while syncing and saving settings. External URL images may block saving due to CORS. Try clearing the canvas and uploading local images.",
+                alertSaveEvalError: "An error occurred while saving the evaluation to Firebase.",
+                autoTranslateBtn: "Auto-translate questions to English",
+                autoTranslateDone: "Empty English fields have been auto-filled."
+            }
+        };
+
+        const normalizeText = (str) => String(str ?? '').replace(/\s+/g, ' ').trim();
+        const hasArabicText = (str) => /[\u0600-\u06FF]/.test(String(str ?? ''));
+
+        const KNOWN_TEST_TRANSLATIONS = {
+            "القسم اللفظي (الأسئلة النصية)": "Verbal Section (Text Questions)",
+            "في هذا القسم، ستُعرض عليك أسئلة تتطلب كتابة إجابات نصية. حاول كتابة أكبر عدد ممكن من الأفكار الفريدة وغير المألوفة. لا توجد إجابات خاطئة، أطلق العنان لخيالك!": "In this section, you will be presented with questions that require written answers. Try to write as many unique and unusual ideas as possible. There are no wrong answers—let your imagination run free!",
+            "القسم اللفظي 1: توجيه الأسئلة": "Verbal Activity 1: Asking Questions",
+            "انظر إلى الصورة المرفقة. اطرح جميع الأسئلة الممكنة لمعرفة ما يحدث.": "Look at the attached picture. Ask as many questions as possible to find out what is happening.",
+            "القسم الشكلي (الرسم والإكمال)": "Figural Section (Drawing & Completion)",
+            "في هذا القسم، ستُعرض عليك لوحة رسم تفاعلية تتضمن أشكالاً أساسية. استخدم أدوات الرسم لإكمال هذه الأشكال وتحويلها إلى رسومات مبتكرة ذات معنى، ولا تنسَ كتابة عناوين مناسبة لرسوماتك.": "In this section, you will be given an interactive drawing canvas containing basic shapes. Use the drawing tools to complete these shapes and turn them into creative, meaningful drawings, and don't forget to write appropriate titles for your drawings.",
+            "القسم الشكلي 1: بناء الصورة": "Figural Activity 1: Picture Construction",
+            "استخدم الشكل المرسوم كأساس لرسم صورة. أضف عنواناً لرسمتك في الأسفل.": "Use the drawn shape as a foundation to create a picture. Add a title for your drawing below.",
+            "سؤال لفظي جديد": "New Verbal Question",
+            "سؤال شكلي جديد": "New Figural Question",
+            "أدخل التعليمات هنا...": "Enter instructions here...",
+            "فاصل تعليمات": "Instruction Break",
+            "اقرأ التعليمات التالية بتمعن...": "Read the following instructions carefully...",
+
+            // Actual Torrance Verbal & Figural Questions stored in Firestore
+            "خمن و اسأل": "Ask and Guess",
+            "الاختبارات الثلاثة الآتية تعتمد على الصورة  الموجودة في هذه الصفحة والتي تعطيك فرصة لأن تفكر وتسأل أسئلة بحيث تؤدي أجوبتها إلى معرفة الأشياء التي تعرفها من قبل ، وأن تفترض الأسباب والنتائج الممكنة لما يحدث في الصورة .   والآن أنظر الصورة ، ماذا يحدث ، وما الذي تستطيع أن تقوله بكل تأكيد ؟ وما الذي تحتاج إلى أن تعرفه لكي تفهم ما يحدث ؟ وما الذي سبب الحدث ؟ وماذا ستكون النتيجة ؟  ": "The following three activities are based on the picture shown on this page. They give you an opportunity to think and ask questions whose answers help clarify what you observe, and to hypothesize possible causes and consequences of what is happening in the picture.\n\nNow look closely at the picture: What is happening? What can you tell for certain? What do you need to know to understand what is taking place? What caused the event, and what will the outcome be?",
+
+            "الاختبار الأول : توجيه الأسئلة": "Activity 1: Asking Questions",
+            "  أسأل كل الأسئلة التي تحتاج أن تسألها لكي تعرف ما هو حادث ، ولا تسأل أسئلة يمكن أن يجاب عليها بمجرد النظر إلى الصورة .\nيمكنك أن تنظر إلى الصورة كلما أردت ذلك ....": "Ask all the questions you need to find out what is happening. Do not ask questions that can be answered simply by looking at the picture.\nYou may look back at the picture as often as you wish.",
+
+            "الاختبار الثاني :تخمين الأسباب": "Activity 2: Guessing Causes",
+            "وفيما يأتي أكتب ما تستطيع أن تفكر فيه من أسباب ممكنة للحادث الموجودة في\nالصورة السابقة ، ويمكنك أن تفكر فيما يكون قد وقع قبل الحادث مباشرةً أو بوقتٍ طويل وأدى\nإلى ذلك الحادث . أكتب ما تستطيع ولا تخف من مجرد تخمين ...": "Below, list as many possible causes as you can think of for the event shown in the previous picture. You may consider things that happened either just before the event or a long time earlier that led up to it. Write as many ideas as you can, and do not be afraid to just guess.",
+
+            "الاختبار الثالث : تخمين النتائج": "Activity 3: Guessing Consequences",
+            "أكتب ما تستطيع أن تفكر فيه مما يمكن أن يحدث نتيجة للحادث الموجود في الصورة\n) ، ويمكنك أن تفكر فيما يمكن أن يقع بعد الحادث مباشرةً أو بوقتٍ طويل .\nأكتب ما تستطيع من التخمينات ، ولا تخف من مجرد تخمين ....   ": "List all the things you can think of that might happen as a result of the event shown in the picture. You may think about what could happen immediately after the event or far into the future. Write as many guesses as you can, and do not hesitate to use your imagination.",
+
+            "الاختبار الرابع :تحسين النتائج ": "Activity 4: Product Improvement (Toy Elephant)",
+            " الصورة التالية وهي لإحدى لعب الأطفال التي يمكنك شراؤها من المحلات التجارية ، وهي عبارة عن فيل محشو بالقطن طوله (15 سم) ووزنه (250 غم)\nوالمطلوب منك أن تكتب الوسائل التي يمكن أن تفكر فيها بحيث تصبح هذه اللعبة بعد تعديلها مصدراً للمزيد من الفرح والسرور لمن يلعب بها من الأطفال ، تحدث عن أكثر وسائل التعديل لهذه اللعبة غرابةً وإثارة للاهتمام ، ولا تهتم لتكاليف هذه التعديلات .\nفكر فقط فيما يمكن أن يجعل هذه اللعبة مصدراً لمزيد من الفرح والسرور .   ": "The picture shows a children's toy you can buy in a store—a cotton-stuffed toy elephant, 15 cm long and weighing 250 grams.\nYour task is to write down all the ways you can think of to modify this toy so that children will have more fun and enjoyment playing with it. Think of the most unusual, clever, and exciting improvements possible—do not worry about how much the changes would cost. Focus only on what would make this toy much more fun to play with.",
+
+            "الاختبار الخامس : الاستعمالات غير الشائعة (علب الصفيح)": "Activity 5: Unusual Uses (Tin Cans)",
+            "من المعروف أن معظم الناس يلقون بعلب الصفيح الفارغة رغم أنها تستعمل في كثير من الاستعمالات اللطيفة .\nأكتب على هذه الصفحة كل ما تستطيع أن تفكر فيه من هذه الاستعمالات غير الشائعة، ولا تحدد تفكيرك بحجم معين من هذه العلب ، كما يمكنك أن تستخدم أي عدد من هذه العلب كما تشاء .\nلا تحصر تفكيرك على الاستعمالات التي رايتها أو سمعت عنها من قبل ، وإنما فكر وقدر المستطاع في الاستعمالات الجديدة الممكنة .": "Most people throw empty tin cans away, even though they can be put to many interesting and unusual uses.\nWrite down all the unusual uses for empty tin cans that you can think of. Do not limit yourself to one size of can, and feel free to use as many cans together as you wish. Do not restrict your ideas to uses you have seen or heard about before—think of as many new and original uses as possible.",
+
+            "الاختبار السادس : افترض أن .......": "Activity 6: Just Suppose...",
+            "فيما يأتي موقف غير ممكن الحدوث  ، وعليك أن تفترض أنه قد حدث\nبالفعل ، وهذا الافتراض سيعطيك فرصة لاستخدام خيالك لتفكر في كل الأمور المثيرة التي يمكن\nأن تحدث إذا تحقق هذا الموقف غير ممكن الحدوث .\nافترض في مخيلتك أن الموقف الذي سنصفه لك قد حدث ، فكر في كل الأمور الأخرى\nالتي قد تحدث بسببه ، وبمعنى آخر ، ما هي النتائج المترتبة على ذلك ؟ أكتب كل ما يمكنك\nكتابته من تخمينات .\nالموقف : افترض أن للسحب خيوطاً تتدلى منها وتربطها بالأرض ، ما الذي قد يحدث ؟ أكتب كل\nتخميناتك وأفكارك في الصفحة التالية .": "Below is an improbable situation—one that will probably never happen, but let's suppose it actually did. This gives you a chance to use your imagination to think of all the exciting things that would happen if this situation came true.\nImagine that the situation described below has actually happened, and think of all the consequences and things that might occur because of it. Write down every guess you can think of.\n\nSituation: Just suppose clouds had strings attached to them that hung down to the ground. What would happen? Write all your guesses and ideas below.",
+
+            "صورة الأشكال": "Thinking Creatively with Pictures (Figural Activities)",
+            "أخي الطالب ، أختي الطالبة ..\nستجد في هذه الصفحات ثلاثة أشياء مسلية لتقوم بعملها وكلها ستعطيك فرصة لكي\nتستخدم خيالك للتفكير في أفكار تضمها معاً بطرق مختلفة ، ونريدك أن تفكر في كل نشاط في\nأكثر الأفكار إثارة للاهتمام وأكثرها عدم ألفة ، أفكار لم يفكر فيها أحد من قبلك ، وبعد أن تفكر\nفي فكرة استمر في الإضافة إليها والبناء عليها حتى تصبح عبارة عن قصة تثير الاهتمام.\nستعطى وقتاً محدداً لكل نشاط - لذلك استخدم وقتك استخداماً جيداً وحاول أن تستمر\nفي التفكير ، وإذا انتهيت قبل الوقت المقرر لكل نشاط أجلس هادئاً وانتظر حتى يطلب منك قلب\nالصفحة .\nوإذا أردت أن تسأل سؤالاً بعد البدء لا تتحدث بصوتٍ عالٍ ، ارفع إصبعك وستجدني\nبجانبك لأحاول الإجابة عن أسئلتك .\nأتمنى لك أعمالاً ناجحة": "Dear Student,\nOn the following pages, you will find three engaging drawing activities designed to let you use your imagination and combine ideas in new ways. In each activity, try to come up with the most interesting, original, and unusual ideas—ideas that no one else would think of. Once you have an idea, keep adding details and building upon it so that it tells an intriguing story.\n\nYou will be given a specific amount of time for each activity, so use your time well and keep thinking. If you finish early, wait quietly until it is time to move on. If you have a question after starting, please raise your hand so I can assist you.\nWishing you great creativity and success!",
+
+            "الاختبار الأول: بناء الصورة": "Activity 1: Picture Construction",
+            "في أسفل الصفحة شكل منحنٍ مظلل بالسواد ، فكر في صورة أو موضوع ما يمكن أن\nترسمه بحيث يكون هذا الشكل المظلل جزءاً منه .\nحاول أن تفكر في صورة لم يفكر فيها أحد من قبل ، ثم استمر في إضافة أفكار جديدة\nإلى فكرتك الأولى لكي تجعلها تحكي قصة مثيرة بالقدر المستطاع عندما تكتمل الصورة فكر\nفي أسم أو عنوان لها ، واكتبه أسفل الصفحة في المكان المعد .\nحاول أن يكون العنوان ذكياً وغير مألوف بالقدر المستطاع واستخدمه لتحكي قصتك .": "On the canvas below, there is a shaded curved shape. Think of a picture or object you can draw in which this shaded shape is an integral part.\nTry to think of a picture no one else would think of, and keep adding new details to your first idea so it tells as interesting a story as possible. When you finish your drawing, think of a clever and unusual title for it and write it in the box below to help tell your story.",
+
+            "الاختبار الثاني : تكملة الصورة ": "Activity 2: Picture Completion",
+            "عن طريق إضافة خطوط إلى الأشكال الناقصة على الصفحة الحالية والصفحة التالية لها يمكنك رسم أشياء أو صور شيقة، وهنا أيضاً حاول أن تفكر في صورة أو شيء لم يسبقك إليه أحد. حاول أن تجعل رسمك يحكي قصة شيقة قدر استطاعتك وذلك عن طريق إضافة أفكار جديدة. اختر إسماً أو عنواناً لرسمك وسجله في المكان المعد لذلك تحت الشكل.   ": "By adding lines to the incomplete figures on the canvas, you can sketch interesting objects or pictures. Again, try to think of pictures or objects that no one else will think of. Make each drawing tell as complete and interesting a story as you can by adding new ideas and details, then choose a creative title for your drawings and enter it in the space below.",
+
+            "الاختبار الثالث: الخطوط المتوازية": "Activity 3: Parallel Lines",
+            "في مدة عشر دقائق حاول أن ترى كم من الأشياء أو الصور التي تستطيع أن ترسمها من أزواج الخطوط المستقيمة المبينة في الصفحة الحالية والصفحة التالية إليها . إن أزواج الخطوط المستقيمة يجب أن تكون في كل حالة جزءاً أساسياً مما ترسمه ، وباستخدامك قلم\nالرصاص حاول إضافة خطوط أخرى لأزواج الخطوط الموجودة في الصورة لتكمل بها الصورة التي تنوي رسمها ، يمكنك وضع علامات بين الخطوط وعليها أو خارجها أو أي مكان آخر تريده من أجل الحصول على الصورة التي تريدها ، حاول أن تفكر في رسم أشياء لم يفكر بها أحد من قبلك ، حاول رسم أكبر عدد من الصور والأشياء المختلفة ، وضع أكبر عدد ممكن من الأفكار في كل رسم منها ، إجعل كل صورة منها تحكي قصة ممتعة بالقدر المستطاع وأكتب إسماً أو عنواناً لكل منها في المكان المعد لذلك .": "In ten minutes, see how many different objects or pictures you can make from the pairs of straight lines on the canvas. The pairs of straight lines must be the main part of whatever you draw. Add lines between, on, or outside the pairs of lines to complete your drawings. Try to think of things no one else would think of, draw as many different objects and ideas as possible, add details so each picture tells an interesting story, and write titles for your drawings in the box below."
+        };
+
+        const NORMALIZED_TEST_TRANSLATIONS = Object.fromEntries(
+            Object.entries(KNOWN_TEST_TRANSLATIONS).map(([k, v]) => [normalizeText(k), v])
+        );
+
+        // Live translation cache (persisted in localStorage) for any newly created Arabic questions
+        let autoTransCache = {};
+        try {
+            autoTransCache = JSON.parse(localStorage.getItem('torrance_auto_trans_en') || '{}') || {};
+        } catch(e) {
+            autoTransCache = {};
+        }
+        const pendingAutoTrans = {};
+
+        async function translateArToEnOnline(text) {
+            const raw = String(text ?? '').trim();
+            if (!raw || !hasArabicText(raw)) return raw;
+            const norm = normalizeText(raw);
+            if (NORMALIZED_TEST_TRANSLATIONS[norm]) return NORMALIZED_TEST_TRANSLATIONS[norm];
+            if (autoTransCache[norm]) return autoTransCache[norm];
+            if (pendingAutoTrans[norm]) return pendingAutoTrans[norm];
+
+            pendingAutoTrans[norm] = (async () => {
+                let translated = null;
+                try {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q=${encodeURIComponent(raw)}`;
+                    const res = await fetch(url);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (Array.isArray(data?.[0])) {
+                            translated = data[0].map(chunk => chunk?.[0] || '').join('').trim();
+                        }
+                    }
+                } catch(e) {}
+
+                if (!translated) {
+                    try {
+                        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(raw.slice(0, 480))}&langpair=ar|en`;
+                        const res = await fetch(url);
+                        if (res.ok) {
+                            const data = await res.json();
+                            const candidate = data?.responseData?.translatedText;
+                            if (candidate && !candidate.includes('MYMEMORY WARNING')) {
+                                translated = candidate.trim();
+                            }
+                        }
+                    } catch(e) {}
+                }
+
+                if (translated) {
+                    autoTransCache[norm] = translated;
+                    try { localStorage.setItem('torrance_auto_trans_en', JSON.stringify(autoTransCache)); } catch(e) {}
+                }
+                delete pendingAutoTrans[norm];
+                return translated;
+            })();
+
+            return pendingAutoTrans[norm];
+        }
+
+        // ==========================================
+        // DEFAULT CONSTANTS
+        // ==========================================
+        const DEFAULT_VERBAL_TESTS = [
+            {
+                id: 'i1',
+                type: 'instruction',
+                title: "القسم اللفظي (الأسئلة النصية)",
+                desc: "في هذا القسم، ستُعرض عليك أسئلة تتطلب كتابة إجابات نصية. حاول كتابة أكبر عدد ممكن من الأفكار الفريدة وغير المألوفة. لا توجد إجابات خاطئة، أطلق العنان لخيالك!",
+                titleEn: "Verbal Section (Text Questions)",
+                descEn: "In this section, you will be presented with questions that require written answers. Try to write as many unique and unusual ideas as possible. There are no wrong answers—let your imagination run free!"
+            },
+            {
+                id: 'v1',
+                type: 'verbal',
+                title: "القسم اللفظي 1: توجيه الأسئلة",
+                imageUrl: "",
+                desc: "انظر إلى الصورة المرفقة. اطرح جميع الأسئلة الممكنة لمعرفة ما يحدث.",
+                titleEn: "Verbal Activity 1: Asking Questions",
+                descEn: "Look at the attached picture. Ask as many questions as possible to find out what is happening."
+            }
+        ];
+
+        const DEFAULT_FIGURAL_TESTS = [
+            {
+                id: 'i2',
+                type: 'instruction',
+                title: "القسم الشكلي (الرسم والإكمال)",
+                desc: "في هذا القسم، ستُعرض عليك لوحة رسم تفاعلية تتضمن أشكالاً أساسية. استخدم أدوات الرسم لإكمال هذه الأشكال وتحويلها إلى رسومات مبتكرة ذات معنى، ولا تنسَ كتابة عناوين مناسبة لرسوماتك.",
+                titleEn: "Figural Section (Drawing & Completion)",
+                descEn: "In this section, you will be given an interactive drawing canvas containing basic shapes. Use the drawing tools to complete these shapes and turn them into creative, meaningful drawings, and don't forget to write appropriate titles for your drawings."
+            },
+            {
+                id: 'f1',
+                type: 'figural',
+                title: "القسم الشكلي 1: بناء الصورة",
+                desc: "استخدم الشكل المرسوم كأساس لرسم صورة. أضف عنواناً لرسمتك في الأسفل.",
+                titleEn: "Figural Activity 1: Picture Construction",
+                descEn: "Use the drawn shape as a foundation to create a picture. Add a title for your drawing below.",
+                baseDrawing: null
+            }
+        ];
+
+        // Database Interface (Firestore)
+        const DB = {
+            saveSubmission: async (s) => {
+                await setDoc(doc(db, "submissions", s.id), s);
+            },
+            getAllSubmissions: async () => {
+                const querySnapshot = await getDocs(collection(db, "submissions"));
+                let subs = [];
+                querySnapshot.forEach((d) => subs.push(d.data()));
+                return subs.sort((a,b) => a.timestamp - b.timestamp);
+            },
+            deleteAllSubmissions: async () => {
+                const querySnapshot = await getDocs(collection(db, "submissions"));
+                const batchPromises = [];
+                querySnapshot.forEach((d) => {
+                    batchPromises.push(deleteDoc(doc(db, "submissions", d.id)));
+                });
+                await Promise.all(batchPromises);
+            },
+            deleteSubmission: async (id) => {
+                await deleteDoc(doc(db, "submissions", id));
+            },
+            saveEval: async (submissionId, evalData) => {
+                await updateDoc(doc(db, "submissions", submissionId), { evaluation: evalData });
+            },
+            getTests: async () => {
+                const docSnap = await getDoc(doc(db, "config", "tests"));
+                return docSnap.exists() ? docSnap.data() : null;
+            },
+            saveTests: async (verbal, figural) => {
+                await setDoc(doc(db, "config", "tests"), { verbal, figural });
+            }
+        };
+
+        const showLoader = () => document.getElementById('global-loader').classList.remove('hidden');
+        const hideLoader = () => document.getElementById('global-loader').classList.add('hidden');
+
+        // State Init
+        let VERBAL_TESTS = [];
+        let FIGURAL_TESTS = [];
+        
+        async function initAppConfig() {
+            showLoader();
+            try {
+                const saved = await DB.getTests();
+                if(saved) {
+                    VERBAL_TESTS = saved.verbal || [];
+                    FIGURAL_TESTS = saved.figural || [];
+                } else {
+                    VERBAL_TESTS = JSON.parse(JSON.stringify(DEFAULT_VERBAL_TESTS));
+                    FIGURAL_TESTS = JSON.parse(JSON.stringify(DEFAULT_FIGURAL_TESTS));
+                }
+            } catch(e) {
+                console.error("Firebase config load error:", e);
+                VERBAL_TESTS = JSON.parse(JSON.stringify(DEFAULT_VERBAL_TESTS));
+                FIGURAL_TESTS = JSON.parse(JSON.stringify(DEFAULT_FIGURAL_TESTS));
+            }
+            if (state.lang === 'en') {
+                prewarmEnglishTranslations();
+            }
+            hideLoader();
+        }
+
+        function prewarmEnglishTranslations() {
+            [...VERBAL_TESTS, ...FIGURAL_TESTS].forEach(testObj => {
+                ['title', 'desc'].forEach(field => {
+                    if (!testObj[`${field}En`]) {
+                        const arVal = testObj[field] || '';
+                        const norm = normalizeText(arVal);
+                        if (arVal && hasArabicText(arVal) && !NORMALIZED_TEST_TRANSLATIONS[norm] && !autoTransCache[norm]) {
+                            translateArToEnOnline(arVal).then((res) => {
+                                if (res && state.lang === 'en' && window.app) {
+                                    window.app.refreshActiveDynamicScreen();
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        }
+
+        let state = {
+            lang: 'ar',
+            theme: 'refero',
+            student: {}, currentVerbal: 0, currentFigural: 0, testPhase: 'verbal',
+            timerState: { startTime: 0, interval: null, elapsedMs: 0 },
+            answers: {}, submissions: [], lastCertTotals: null, activeEvaluationIndex: undefined
+        };
+
+        const t = (key, ...args) => {
+            const dict = I18N[state.lang] || I18N.ar;
+            const val = dict[key] !== undefined ? dict[key] : I18N.ar[key];
+            return typeof val === 'function' ? val(...args) : (val ?? key);
+        };
+
+        const escapeHtml = (str) => String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        const lookupKnownOrCachedEn = (arVal) => {
+            const norm = normalizeText(arVal);
+            return NORMALIZED_TEST_TRANSLATIONS[norm] || autoTransCache[norm] || '';
+        };
+
+        const getTestField = (testObj, field) => {
+            if (!testObj) return '';
+            if (state.lang === 'en') {
+                const enVal = testObj[`${field}En`];
+                if (enVal && String(enVal).trim() !== '') return enVal;
+                const arVal = testObj[field] || '';
+                const matched = lookupKnownOrCachedEn(arVal);
+                if (matched) return matched;
+                if (hasArabicText(arVal)) {
+                    translateArToEnOnline(arVal).then((res) => {
+                        if (res && state.lang === 'en' && window.app) {
+                            window.app.refreshActiveDynamicScreen();
+                        }
+                    });
+                }
+                return arVal;
+            }
+            return testObj[field] || testObj[`${field}En`] || '';
+        };
+
+        const RUBRIC = {
+            v1: {
+                ar: { fluency: "درجة لكل سؤال له صلة بالصورة.", flex: "تنوع فئات الأسئلة.", orig: "أسئلة غير متوقعة.", elab: "طول السؤال وتفاصيله." },
+                en: { fluency: "1 point for each relevant question about the picture.", flex: "Variety of question categories.", orig: "Unusual or unexpected questions.", elab: "Question length and level of detail." }
+            },
+            v2: {
+                ar: { fluency: "درجة لكل سبب منطقي أو محتمل للحدث.", flex: "تنوع الأسباب (شخصية، بيئية، سابقة...).", orig: "أسباب غير متوقعة أو إبداعية.", elab: "تفاصيل السبب وربطه بالصورة." },
+                en: { fluency: "1 point per plausible or logical cause.", flex: "Variety of cause categories.", orig: "Unusual or creative causes.", elab: "Level of detail explaining the cause." }
+            },
+            v1790266100346: {
+                ar: { fluency: "درجة لكل نتيجة محتملة للحدث.", flex: "تنوع مجالات النتائج (قريبة وبعيدة المدى).", orig: "نتائج نادرة أو غير تقليدية.", elab: "تفاصيل النتيجة وتداعياتها." },
+                en: { fluency: "1 point per possible consequence.", flex: "Variety of consequence domains.", orig: "Rare or unconventional consequences.", elab: "Detail and extension of each consequence." }
+            },
+            v1790266199153: {
+                ar: { fluency: "درجة لكل فكرة تحسين للعبة.", flex: "تنوع فئات التعديل (صوت، حركة، شكل، تفاعل).", orig: "تعديلات مبتكرة وغير مألوفة.", elab: "شرح آلية التحسين وتفاصيله." },
+                en: { fluency: "1 point per toy improvement idea.", flex: "Variety of modification categories.", orig: "Novel or unusual product improvements.", elab: "Detail explaining how the change works." }
+            },
+            v1790266403306: {
+                ar: { fluency: "درجة لكل استعمال غير تقليدي لعلب الصفيح.", flex: "تنوع مجالات الاستخدام.", orig: "استعمالات نادرة وإبداعية.", elab: "تفاصيل طريقة الاستخدام." },
+                en: { fluency: "1 point per unusual use for tin cans.", flex: "Variety of usage categories.", orig: "Rare or creative uses.", elab: "Details on how the can is used." }
+            },
+            v1790266431130: {
+                ar: { fluency: "درجة لكل نتيجة مترتبة على الموقف الافتراضي.", flex: "تنوع الفئات والآثار.", orig: "أفكار وتخمينات نادرة ومبتكرة.", elab: "توسيع الفكرة وتفاصيلها." },
+                en: { fluency: "1 point per consequence of the hypothetical situation.", flex: "Variety of impact categories.", orig: "Uncommon or highly imaginative ideas.", elab: "Elaboration and supporting details." }
+            },
+            f1: {
+                ar: { fluency: "1 إذا تم تكوين صورة مقبولة.", flex: "تجاوز تحويلها لمجرد وجه.", orig: "رسمة مجردة أو شكل غير مألوف.", elab: "كثافة الخطوط، التظليل، والخلفية." },
+                en: { fluency: "1 point if an acceptable picture is formed.", flex: "Going beyond turning it into a simple face.", orig: "Abstract drawing or uncommon form.", elab: "Line density, shading, and background details." }
+            },
+            f1790269268241: {
+                ar: { fluency: "1 إذا تم دمج الشكل في رسمة ذات معنى.", flex: "الابتعاد عن الأشكال المتكررة (كالوجه أو البيضة).", orig: "فكرة رسم نادرة وعنوان مبتكر.", elab: "التفاصيل المضافة، التظليل، والخلفية." },
+                en: { fluency: "1 point if the shape is integrated into a meaningful picture.", flex: "Moving beyond common shapes (e.g., face or egg).", orig: "Uncommon concept and creative title.", elab: "Added details, shading, and background." }
+            },
+            f1790269330177: {
+                ar: { fluency: "درجة لكل شكل ناقص تم إكماله وتسميته.", flex: "تنوع موضوعات الرسومات.", orig: "رسومات وعناوين غير شائعة.", elab: "غنى التفاصيل والإضافات لكل شكل." },
+                en: { fluency: "1 point per completed and titled figure.", flex: "Variety of drawing themes.", orig: "Uncommon drawings and clever titles.", elab: "Richness of details added to each figure." }
+            },
+            f1790269420067: {
+                ar: { fluency: "درجة لكل زوج خطوط تم تحويله لرسمة.", flex: "تنوع فئات الرسومات.", orig: "استخدامات إبداعية للخطوط المتوازية.", elab: "كمية التفاصيل والقصص المرسومة." },
+                en: { fluency: "1 point per pair of lines turned into a drawing.", flex: "Variety of drawing categories.", orig: "Creative transformations of the parallel lines.", elab: "Amount of detail and narrative elements." }
+            }
+        };
+        const DEFAULT_RUBRIC = {
+            ar: { fluency: "تقييم الطلاقة لعدد الإجابات.", flex: "تنوع فئات الإجابات.", orig: "ندرة وأصالة الفكرة.", elab: "كمية التفاصيل والإضافات." },
+            en: { fluency: "Fluency score based on total number of responses.", flex: "Variety of response categories.", orig: "Rarity and originality of the idea.", elab: "Amount of detail and additions." }
+        };
+        const getRubric = (testId) => {
+            const entry = RUBRIC[testId] || DEFAULT_RUBRIC;
+            return entry[state.lang] || entry.ar;
+        };
+
+        // Canvas App
+        const drawingApp = {
+            canvas: null, ctx: null,
+            bgCanvas: null, bgCtx: null,
+            isDrawing: false, tool: 'pen', color: '#000000', size: 3,
+            history: [],
+            
+            init: function(fgId, bgId) {
+                this.canvas = document.getElementById(fgId);
+                this.ctx = this.canvas.getContext('2d');
+                this.bgCanvas = document.getElementById(bgId);
+                this.bgCtx = this.bgCanvas.getContext('2d');
+                this.resize();
+                
+                this.canvas.onmousedown = this.start.bind(this);
+                this.canvas.onmousemove = this.draw.bind(this);
+                this.canvas.onmouseup = this.stop.bind(this);
+                this.canvas.onmouseout = this.stop.bind(this);
+                this.canvas.ontouchstart = (e) => { e.preventDefault(); this.start(e.touches[0]); };
+                this.canvas.ontouchmove = (e) => { e.preventDefault(); this.draw(e.touches[0]); };
+                this.canvas.ontouchend = this.stop.bind(this);
+            },
+            resize: function() {
+                const rect = this.canvas.parentElement.getBoundingClientRect();
+                const w = rect.width > 0 ? rect.width : 800;
+                this.canvas.width = w; this.canvas.height = 500;
+                this.bgCanvas.width = w; this.bgCanvas.height = 500;
+                this.clearStudent(false);
+                this.clearBg();
+            },
+            setTool: function(t) {
+                this.tool = t;
+                document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+                document.getElementById(`tool-${t}`).classList.add('active');
+            },
+            setColor: function(c) { this.color = c; if(this.tool === 'eraser') this.setTool('pen'); },
+            setSize: function(s) { this.size = s; },
+            getPos: function(e) {
+                const rect = this.canvas.getBoundingClientRect();
+                return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+            },
+            start: function(e) {
+                this.isDrawing = true;
+                this.ctx.beginPath();
+                const pos = this.getPos(e);
+                this.ctx.moveTo(pos.x, pos.y);
+            },
+            draw: function(e) {
+                if (!this.isDrawing) return;
+                const pos = this.getPos(e);
+                this.ctx.lineTo(pos.x, pos.y);
+                
+                if (this.tool === 'eraser') {
+                    this.ctx.globalCompositeOperation = "destination-out";
+                    this.ctx.lineWidth = this.size * 5;
+                } else {
+                    this.ctx.globalCompositeOperation = "source-over";
+                    this.ctx.strokeStyle = this.color;
+                    this.ctx.lineWidth = this.size;
+                }
+                
+                this.ctx.lineCap = 'round';
+                this.ctx.lineJoin = 'round';
+                this.ctx.stroke();
+            },
+            stop: function() {
+                if(this.isDrawing) {
+                    this.isDrawing = false;
+                    this.ctx.globalCompositeOperation = "source-over";
+                    this.saveState();
+                }
+            },
+            clearStudent: function(save = true) {
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                if(save) this.saveState();
+            },
+            clearBg: function() {
+                this.bgCtx.fillStyle = "#FFFFFF";
+                this.bgCtx.fillRect(0, 0, this.bgCanvas.width, this.bgCanvas.height);
+            },
+            saveState: function() {
+                this.history.push(this.canvas.toDataURL());
+                if(this.history.length > 20) this.history.shift();
+            },
+            undo: function() {
+                if (this.history.length > 1) {
+                    this.history.pop(); 
+                    let imgData = this.history[this.history.length - 1];
+                    let img = new Image();
+                    img.src = imgData;
+                    img.onload = () => {
+                        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                        this.ctx.drawImage(img, 0, 0);
+                    };
+                } else if (this.history.length === 1) {
+                    this.history.pop();
+                    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                }
+            },
+            loadTeacherBase: function(base64Str) {
+                if(!base64Str) return;
+                let img = new Image();
+                img.src = base64Str;
+                img.onload = () => {
+                    app.drawContain(this.bgCtx, img, this.bgCanvas, 1.0);
+                };
+            },
+            getMergedImage: function() {
+                const tempCanvas = document.createElement('canvas');
+                tempCanvas.width = this.canvas.width;
+                tempCanvas.height = this.canvas.height;
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCtx.drawImage(this.bgCanvas, 0, 0);
+                tempCtx.drawImage(this.canvas, 0, 0);
+                return tempCanvas.toDataURL("image/jpeg", 0.8);
+            }
+        };
+
+        window.drawingApp = drawingApp;
+
+        window.app = {
+            teacherCanvases: {},
+
+            drawContain: (ctx, img, canvas, paddingScale = 1.0) => {
+                const scale = Math.min(canvas.width / img.width, canvas.height / img.height) * paddingScale;
+                const w = img.width * scale;
+                const h = img.height * scale;
+                const x = (canvas.width - w) / 2;
+                const y = (canvas.height - h) / 2;
+                ctx.drawImage(img, x, y, w, h);
+            },
+
+            drawCover: (ctx, img, canvas) => {
+                const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+                const w = img.width * scale;
+                const h = img.height * scale;
+                const x = (canvas.width - w) / 2;
+                const y = (canvas.height - h) / 2;
+                ctx.drawImage(img, x, y, w, h);
+            },
+
+            changeTheme: (theme) => {
+                const validThemes = ['refero', 'duolingo', 'dark', 'ibm'];
+                const nextTheme = validThemes.includes(theme) ? theme : 'refero';
+                state.theme = nextTheme;
+                document.body.setAttribute('data-theme', nextTheme);
+                document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === nextTheme);
+                });
+                try { localStorage.setItem('torrance_theme', nextTheme); } catch(e) {}
+            },
+
+            setLanguage: (lang) => {
+                const nextLang = lang === 'en' ? 'en' : 'ar';
+                state.lang = nextLang;
+                document.documentElement.lang = nextLang;
+                document.documentElement.dir = nextLang === 'ar' ? 'rtl' : 'ltr';
+                try { localStorage.setItem('torrance_lang', nextLang); } catch(e) {}
+                if (nextLang === 'en') {
+                    prewarmEnglishTranslations();
+                }
+                app.applyTranslations();
+                app.refreshActiveDynamicScreen();
+            },
+
+            applyTranslations: () => {
+                const dict = I18N[state.lang] || I18N.ar;
+                const tr = (key, ...args) => {
+                    const val = dict[key] !== undefined ? dict[key] : I18N.ar[key];
+                    return typeof val === 'function' ? val(...args) : (val ?? key);
+                };
+
+                document.title = tr('pageTitle');
+
+                document.getElementById('lang-btn-ar')?.classList.toggle('active', state.lang === 'ar');
+                document.getElementById('lang-btn-en')?.classList.toggle('active', state.lang === 'en');
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key] !== undefined) el.textContent = tr(key);
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (dict[key] !== undefined) el.setAttribute('placeholder', tr(key));
+                });
+
+                document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-title');
+                    if (dict[key] !== undefined) {
+                        const titleText = tr(key);
+                        el.setAttribute('title', titleText);
+                        el.setAttribute('aria-label', titleText);
+                    }
+                });
+
+                const isRtl = state.lang === 'ar';
+                document.querySelectorAll('[data-dir-arrow="forward"]').forEach(el => {
+                    el.classList.toggle('fa-arrow-left', isRtl);
+                    el.classList.toggle('fa-arrow-right', !isRtl);
+                });
+                document.querySelectorAll('[data-dir-arrow="back"]').forEach(el => {
+                    el.classList.toggle('fa-arrow-right', isRtl);
+                    el.classList.toggle('fa-arrow-left', !isRtl);
+                });
+            },
+
+            refreshActiveDynamicScreen: () => {
+                const activeScreen = document.querySelector('.screen.active');
+                if (!activeScreen) return;
+                const tr = (key, ...args) => {
+                    const dict = I18N[state.lang] || I18N.ar;
+                    const val = dict[key] !== undefined ? dict[key] : I18N.ar[key];
+                    return typeof val === 'function' ? val(...args) : (val ?? key);
+                };
+
+                switch (activeScreen.id) {
+                    case 'screen-section-intro': {
+                        const list = state.testPhase === 'verbal' ? VERBAL_TESTS : FIGURAL_TESTS;
+                        const idx = state.testPhase === 'verbal' ? state.currentVerbal : state.currentFigural;
+                        const testObj = list[idx];
+                        if (testObj) {
+                            document.getElementById('sec-intro-title').innerText = getTestField(testObj, 'title');
+                            document.getElementById('sec-intro-desc').innerText = getTestField(testObj, 'desc');
+                        }
+                        break;
+                    }
+                    case 'screen-verbal-test': {
+                        const testObj = VERBAL_TESTS[state.currentVerbal];
+                        if (testObj) {
+                            document.getElementById('v-test-progress').innerText = tr('questionProgress', state.currentVerbal + 1, VERBAL_TESTS.length);
+                            document.getElementById('v-test-title').innerText = getTestField(testObj, 'title');
+                            document.getElementById('v-test-desc').innerText = getTestField(testObj, 'desc');
+                            const img = document.querySelector('#v-test-image img');
+                            if (img) img.alt = tr('testImageAlt');
+                            for (let i = 1; i <= 25; i++) {
+                                const inp = document.getElementById(`v-input-${i}`);
+                                if (inp) inp.placeholder = tr('ideaPlaceholder', i);
+                            }
+                        }
+                        break;
+                    }
+                    case 'screen-figural-test': {
+                        const testObj = FIGURAL_TESTS[state.currentFigural];
+                        if (testObj) {
+                            document.getElementById('f-test-progress').innerText = tr('questionProgress', state.currentFigural + 1, FIGURAL_TESTS.length);
+                            document.getElementById('f-test-title').innerText = getTestField(testObj, 'title');
+                            document.getElementById('f-test-desc').innerText = getTestField(testObj, 'desc');
+                        }
+                        break;
+                    }
+                    case 'screen-teacher-dash': {
+                        app.renderDashboardList();
+                        break;
+                    }
+                    case 'screen-teacher-manage': {
+                        app.syncManageForms();
+                        app.renderManageTests();
+                        break;
+                    }
+                    case 'screen-teacher-eval': {
+                        if (state.activeEvaluationIndex !== undefined) {
+                            const savedScores = {};
+                            document.querySelectorAll('#eval-tests-container input[id^="score-"]').forEach(inp => {
+                                savedScores[inp.id] = inp.value;
+                            });
+                            app.openEvaluation(state.activeEvaluationIndex);
+                            Object.entries(savedScores).forEach(([id, val]) => {
+                                const el = document.getElementById(id);
+                                if (el) el.value = val;
+                            });
+                        }
+                        break;
+                    }
+                    case 'screen-certificate': {
+                        if (state.lastCertTotals) {
+                            app.renderChart(state.lastCertTotals);
+                        }
+                        break;
+                    }
+                }
+            },
+
+            showScreen: (id) => {
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+                document.getElementById(id).classList.add('active');
+                window.scrollTo(0,0);
+            },
+            resetToHome: () => {
+                clearInterval(state.timerState.interval);
+                app.showScreen('screen-role');
+            },
+            exitTest: () => {
+                if(confirm(t('confirmExitTest'))) {
+                    app.resetToHome();
+                }
+            },
+            
+            checkStudentInfo: () => {
+                document.getElementById('btn-start-test').disabled = document.getElementById('info-name').value.trim() === "";
+            },
+            startTestFlow: async () => {
+                await initAppConfig(); 
+                if(VERBAL_TESTS.length === 0 && FIGURAL_TESTS.length === 0) {
+                    alert(t('alertNoQuestions'));
+                    return;
+                }
+                state.student = {
+                    name: document.getElementById('info-name').value,
+                    college: document.getElementById('info-college').value,
+                    age: document.getElementById('info-age').value,
+                    date: new Date().toLocaleDateString(state.lang === 'en' ? 'en-US' : 'ar-EG')
+                };
+                state.answers = {};
+                
+                if (VERBAL_TESTS.length > 0) {
+                    state.currentVerbal = 0;
+                    state.testPhase = 'verbal';
+                    app.routeTest();
+                } else {
+                    state.currentFigural = 0;
+                    state.testPhase = 'figural';
+                    app.routeTest();
+                }
+            },
+
+            routeTest: () => {
+                clearInterval(state.timerState.interval);
+                
+                if (state.testPhase === 'verbal') {
+                    const testObj = VERBAL_TESTS[state.currentVerbal];
+                    if (testObj.type === 'instruction') {
+                        document.getElementById('sec-intro-title').innerText = getTestField(testObj, 'title');
+                        document.getElementById('sec-intro-desc').innerText = getTestField(testObj, 'desc');
+                        app.showScreen('screen-section-intro');
+                    } else {
+                        app.showScreen('screen-verbal-test');
+                        app.renderVerbalTest(testObj);
+                    }
+                } else {
+                    const testObj = FIGURAL_TESTS[state.currentFigural];
+                    if (testObj.type === 'instruction') {
+                        document.getElementById('sec-intro-title').innerText = getTestField(testObj, 'title');
+                        document.getElementById('sec-intro-desc').innerText = getTestField(testObj, 'desc');
+                        app.showScreen('screen-section-intro');
+                    } else {
+                        app.showScreen('screen-figural-test');
+                        app.renderFiguralTest(testObj);
+                    }
+                }
+            },
+            
+            startTimer: (displayId, testObj) => {
+                clearInterval(state.timerState.interval);
+                state.timerState.startTime = Date.now();
+                state.timerState.elapsedMs = 0;
+                
+                const type = testObj?.timerType || 'up';
+                const limitMs = type === 'down' ? ((parseInt(testObj?.timerSeconds) || 60) * 1000) : 0;
+                
+                const display = document.getElementById(displayId);
+                
+                if (type === 'down') {
+                    const m = Math.floor(limitMs / 1000 / 60).toString().padStart(2, '0');
+                    const s = (Math.floor(limitMs / 1000) % 60).toString().padStart(2, '0');
+                    display.innerText = `${m}:${s}`;
+                } else {
+                    display.innerText = `00:00`;
+                }
+
+                state.timerState.interval = setInterval(() => {
+                    const elapsed = Date.now() - state.timerState.startTime;
+                    state.timerState.elapsedMs = elapsed;
+                    
+                    if (type === 'down') {
+                        let remaining = limitMs - elapsed;
+                        if (remaining <= 0) {
+                            clearInterval(state.timerState.interval);
+                            display.innerText = "00:00";
+                            display.classList.add('text-red-500', 'animate-pulse');
+                            alert(t('alertTimeUp'));
+                            app.finishCurrentTest();
+                            return;
+                        }
+                        const totalSec = Math.floor(remaining / 1000);
+                        const m = Math.floor(totalSec / 60).toString().padStart(2, '0');
+                        const s = (totalSec % 60).toString().padStart(2, '0');
+                        display.innerText = `${m}:${s}`;
+                        
+                        if (totalSec <= 30) {
+                            display.classList.add('text-red-500');
+                        } else {
+                            display.classList.remove('text-red-500');
+                        }
+                    } else {
+                        const totalSec = Math.floor(elapsed / 1000);
+                        const m = Math.floor(totalSec / 60).toString().padStart(2, '0');
+                        const s = (totalSec % 60).toString().padStart(2, '0');
+                        display.innerText = `${m}:${s}`;
+                        display.classList.remove('text-red-500', 'animate-pulse');
+                    }
+                }, 1000);
+            },
+            stopTimer: () => {
+                clearInterval(state.timerState.interval);
+                return state.timerState.elapsedMs;
+            },
+
+            renderVerbalTest: (testObj) => {
+                document.getElementById('v-test-progress').innerText = t('questionProgress', state.currentVerbal + 1, VERBAL_TESTS.length);
+                document.getElementById('v-test-title').innerText = getTestField(testObj, 'title');
+                document.getElementById('v-test-desc').innerText = getTestField(testObj, 'desc');
+                
+                const imgContainer = document.getElementById('v-test-image');
+                const textContainer = document.getElementById('v-test-text-container');
+                
+                if (testObj.imageUrl && testObj.imageUrl.trim() !== '') {
+                    imgContainer.classList.remove('hidden');
+                    textContainer.className = "w-full md:w-1/2 flex flex-col justify-center transition-all duration-300";
+                    imgContainer.className = "w-full md:w-1/2 bg-themeBg border border-themeBorder rounded-xl flex items-center justify-center p-4 min-h-[300px]";
+                    imgContainer.innerHTML = `<img src="${escapeHtml(testObj.imageUrl)}" class="w-full h-full object-contain max-h-[450px]" alt="${escapeHtml(t('testImageAlt'))}">`;
+                } else {
+                    imgContainer.classList.add('hidden');
+                    textContainer.className = "w-full flex flex-col justify-center transition-all duration-300";
+                    imgContainer.className = "hidden w-full md:w-1/3 bg-themeBg border border-themeBorder rounded-xl flex items-center justify-center p-4 min-h-[200px]";
+                    imgContainer.innerHTML = '';
+                }
+                
+                const container = document.getElementById('v-inputs-container');
+                container.innerHTML = '';
+                for(let i=1; i<=25; i++) {
+                    container.innerHTML += `
+                        <div class="flex items-center gap-3 ${i>3 ? 'hidden' : ''}" id="v-row-${i}">
+                            <span class="w-6 text-sm font-bold text-themeTextMuted text-end">${i}.</span>
+                            <input type="text" id="v-input-${i}" class="input-field" placeholder="${escapeHtml(t('ideaPlaceholder', i))}" autocomplete="off">
+                        </div>`;
+                }
+                
+                container.oninput = (e) => {
+                    if(e.target.tagName === 'INPUT' && e.target.value.trim() !== '') {
+                        const id = parseInt(e.target.id.split('-')[2]);
+                        if(id < 25) document.getElementById(`v-row-${id+1}`).classList.remove('hidden');
+                    }
+                };
+                container.onkeydown = (e) => {
+                    if(e.key === 'Enter') {
+                        const id = parseInt(e.target.id.split('-')[2]);
+                        if(id < 25) {
+                            document.getElementById(`v-row-${id+1}`).classList.remove('hidden');
+                            document.getElementById(`v-input-${id+1}`).focus();
+                        }
+                    }
+                }
+
+                app.startTimer('v-test-timer', testObj);
+            },
+
+            renderFiguralTest: (testObj) => {
+                document.getElementById('f-test-progress').innerText = t('questionProgress', state.currentFigural + 1, FIGURAL_TESTS.length);
+                document.getElementById('f-test-title').innerText = getTestField(testObj, 'title');
+                document.getElementById('f-test-desc').innerText = getTestField(testObj, 'desc');
+                document.getElementById('f-test-titles').value = '';
+                
+                if(!drawingApp.canvas) drawingApp.init('drawing-canvas', 'bg-canvas');
+                drawingApp.history = [];
+                drawingApp.clearStudent(false);
+                drawingApp.clearBg();
+                
+                drawingApp.loadTeacherBase(testObj.baseDrawing);
+                app.startTimer('f-test-timer', testObj);
+            },
+
+            finishCurrentTest: () => {
+                if (state.testPhase === 'verbal') {
+                    const testObj = VERBAL_TESTS[state.currentVerbal];
+                    if (testObj.type !== 'instruction') {
+                        const timeSpent = app.stopTimer();
+                        const inputs = [];
+                        for(let i=1; i<=25; i++) {
+                            const val = document.getElementById(`v-input-${i}`).value.trim();
+                            if(val) inputs.push(val);
+                        }
+                        state.answers[testObj.id] = { inputs, timeMs: timeSpent };
+                    }
+                    
+                    if (state.currentVerbal < VERBAL_TESTS.length - 1) {
+                        state.currentVerbal++;
+                        app.routeTest();
+                    } else {
+                        if (FIGURAL_TESTS.length > 0) {
+                            state.testPhase = 'figural';
+                            state.currentFigural = 0;
+                            app.routeTest();
+                        } else {
+                            app.submitFinal();
+                        }
+                    }
+                } else {
+                    const testObj = FIGURAL_TESTS[state.currentFigural];
+                    if (testObj.type !== 'instruction') {
+                        const timeSpent = app.stopTimer();
+                        const img = drawingApp.getMergedImage();
+                        const titles = document.getElementById('f-test-titles').value;
+                        state.answers[testObj.id] = { drawing: img, titles: titles, timeMs: timeSpent };
+                    }
+                    
+                    if (state.currentFigural < FIGURAL_TESTS.length - 1) {
+                        state.currentFigural++;
+                        app.routeTest();
+                    } else {
+                        app.submitFinal();
+                    }
+                }
+            },
+
+            submitFinal: async () => {
+                showLoader();
+                const submission = {
+                    id: 'SUB-' + Date.now(),
+                    student: state.student,
+                    answers: state.answers,
+                    timestamp: Date.now()
+                };
+                try {
+                    await DB.saveSubmission(submission);
+                    app.showScreen('screen-complete');
+                } catch(e) {
+                    console.error(e);
+                    alert(t('alertSubmitError'));
+                }
+                hideLoader();
+            },
+
+            // --- Teacher Login & Dash ---
+            teacherLogin: () => {
+                const u = document.getElementById('t-login-user').value;
+                const p = document.getElementById('t-login-pass').value;
+                if(u === 'admin' && p === '123') {
+                    document.getElementById('t-login-err').classList.add('hidden');
+                    app.loadTeacherDashboard();
+                } else {
+                    document.getElementById('t-login-err').classList.remove('hidden');
+                }
+            },
+            
+            formatTime: (ms) => {
+                const s = Math.floor(ms/1000);
+                return t('timeFormat', Math.floor(s/60), s%60);
+            },
+
+            renderDashboardList: () => {
+                const list = document.getElementById('dash-list');
+                const empty = document.getElementById('dash-empty');
+                list.innerHTML = '';
+                empty.classList.add('hidden');
+
+                if (state.dashboardError) {
+                    list.innerHTML = `<div class="text-red-500 font-bold p-4">${escapeHtml(t('dbConnectionError'))}</div>`;
+                    return;
+                }
+
+                if(!state.submissions || state.submissions.length === 0) {
+                    empty.classList.remove('hidden');
+                    return;
+                }
+
+                state.submissions.slice().reverse().forEach((sub, reverseIdx) => {
+                    const originalIdx = state.submissions.length - 1 - reverseIdx;
+                    const isEval = !!sub.evaluation;
+                    list.innerHTML += `
+                        <div class="flex flex-col md:flex-row justify-between items-center p-4 border border-themeBorder rounded-xl hover:bg-themeBg transition cursor-pointer" onclick="app.openEvaluation(${originalIdx})">
+                            <div>
+                                <h3 class="font-bold text-lg text-themeText">${escapeHtml(sub.student.name)}</h3>
+                                <p class="text-sm text-themeTextMuted">${escapeHtml(sub.student.date)} | ${escapeHtml(sub.student.college || t('unspecified'))}</p>
+                            </div>
+                            <div class="mt-4 md:mt-0 flex gap-2 items-center">
+                                ${isEval ? `<span class="bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full font-bold"><i class="fa-solid fa-check"></i> ${escapeHtml(t('evaluatedBadge'))}</span>` : `<span class="bg-yellow-100 text-yellow-800 text-xs px-3 py-1 rounded-full font-bold">${escapeHtml(t('pendingBadge'))}</span>`}
+                                <button class="btn btn-outline ms-2 text-sm px-4 py-1">${escapeHtml(t('openBtn'))}</button>
+                                <button class="btn btn-danger text-sm px-3 py-1" onclick="event.stopPropagation(); app.deleteStudentSubmission('${escapeHtml(sub.id)}')" title="${escapeHtml(t('deleteStudentTitle'))}"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                        </div>`;
+                });
+            },
+
+            loadTeacherDashboard: async () => {
+                app.showScreen('screen-teacher-dash');
+                state.dashboardError = false;
+                showLoader();
+                
+                try {
+                    state.submissions = await DB.getAllSubmissions();
+                } catch(e) {
+                    console.error(e);
+                    state.dashboardError = true;
+                }
+                app.renderDashboardList();
+                hideLoader();
+            },
+            
+            exportDataJson: () => {
+                if(!state.submissions || state.submissions.length === 0) {
+                    alert(t('alertNoExportData'));
+                    return;
+                }
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.submissions, null, 2));
+                const downloadAnchorNode = document.createElement('a');
+                downloadAnchorNode.setAttribute("href", dataStr);
+                downloadAnchorNode.setAttribute("download", "torrance_backup_" + Date.now() + ".json");
+                document.body.appendChild(downloadAnchorNode); 
+                downloadAnchorNode.click();
+                downloadAnchorNode.remove();
+            },
+            
+            deleteAllSubmissions: async () => {
+                if(confirm(t('confirmDeleteAll'))) {
+                    showLoader();
+                    try {
+                        await DB.deleteAllSubmissions();
+                        await app.loadTeacherDashboard();
+                        alert(t('alertDeleteAllSuccess'));
+                    } catch(e) {
+                        console.error(e);
+                        alert(t('alertDeleteAllError'));
+                    }
+                    hideLoader();
+                }
+            },
+            
+            deleteStudentSubmission: async (id) => {
+                if(confirm(t('confirmDeleteStudent'))) {
+                    showLoader();
+                    try {
+                        await DB.deleteSubmission(id);
+                        await app.loadTeacherDashboard();
+                    } catch(e) {
+                        console.error(e);
+                        alert(t('alertDeleteStudentError'));
+                    }
+                    hideLoader();
+                }
+            },
+
+            // --- Dynamic Question & Image Management ---
+            showManageTests: async () => {
+                await initAppConfig();
+                app.showScreen('screen-teacher-manage');
+                app.renderManageTests();
+            },
+
+            syncManageForms: () => {
+                VERBAL_TESTS.forEach((testObj, i) => {
+                    const titleEl = document.getElementById(`m-v-title-${i}`);
+                    if (titleEl) {
+                        testObj.title = titleEl.value;
+                        testObj.desc = document.getElementById(`m-v-desc-${i}`).value;
+                        const titleEnEl = document.getElementById(`m-v-title-en-${i}`);
+                        const descEnEl = document.getElementById(`m-v-desc-en-${i}`);
+                        if (titleEnEl) testObj.titleEn = titleEnEl.value;
+                        if (descEnEl) testObj.descEn = descEnEl.value;
+                        if (testObj.type !== 'instruction') {
+                            testObj.imageUrl = document.getElementById(`m-v-img-${i}`).value;
+                            testObj.timerType = document.getElementById(`m-v-timer-type-${i}`).value;
+                            testObj.timerSeconds = parseInt(document.getElementById(`m-v-timer-sec-${i}`).value) || 300;
+                        }
+                    }
+                });
+                FIGURAL_TESTS.forEach((testObj, i) => {
+                    const titleEl = document.getElementById(`m-f-title-${i}`);
+                    if (titleEl) {
+                        testObj.title = titleEl.value;
+                        testObj.desc = document.getElementById(`m-f-desc-${i}`).value;
+                        const titleEnEl = document.getElementById(`m-f-title-en-${i}`);
+                        const descEnEl = document.getElementById(`m-f-desc-en-${i}`);
+                        if (titleEnEl) testObj.titleEn = titleEnEl.value;
+                        if (descEnEl) testObj.descEn = descEnEl.value;
+                        if (testObj.type !== 'instruction' && app.teacherCanvases[i]) {
+                            const urlInput = document.getElementById(`m-f-img-url-${i}`);
+                            if (urlInput) testObj.imageUrl = urlInput.value;
+                            testObj.timerType = document.getElementById(`m-f-timer-type-${i}`).value;
+                            testObj.timerSeconds = parseInt(document.getElementById(`m-f-timer-sec-${i}`).value) || 300;
+                            
+                            try {
+                                testObj.baseDrawing = app.teacherCanvases[i].toDataURL("image/jpeg", 0.5);
+                            } catch(e) {
+                                console.warn("Canvas tainted, cannot save baseDrawing.", e);
+                                alert(t('alertCorsSaveBase'));
+                            }
+                        }
+                    }
+                });
+            },
+
+            renderManageTests: () => {
+                const container = document.getElementById('manage-tests-container');
+                let html = `<h3 class="text-xl font-bold text-themePrimary border-b border-themeBorder pb-2">${escapeHtml(t('verbalSectionHeading'))}</h3>`;
+                
+                VERBAL_TESTS.forEach((testObj, i) => {
+                    let moveControls = `
+                        <div class="absolute top-4 end-4 flex items-center gap-2 bg-white px-2 py-1 rounded-lg shadow-sm border border-themeBorder z-10">
+                            ${i > 0 ? `<button class="text-blue-500 hover:text-blue-700 w-6" onclick="app.moveVerbal(${i}, -1)" title="${escapeHtml(t('moveUpTitle'))}"><i class="fa-solid fa-arrow-up"></i></button>` : '<span class="w-6"></span>'}
+                            ${i < VERBAL_TESTS.length - 1 ? `<button class="text-blue-500 hover:text-blue-700 w-6" onclick="app.moveVerbal(${i}, 1)" title="${escapeHtml(t('moveDownTitle'))}"><i class="fa-solid fa-arrow-down"></i></button>` : '<span class="w-6"></span>'}
+                            <div class="w-px h-4 bg-gray-300"></div>
+                            <button class="text-red-500 font-bold hover:text-red-700 w-6" onclick="app.deleteVerbal(${i})" title="${escapeHtml(t('deleteTitle'))}">&times;</button>
+                        </div>
+                    `;
+                    const enTitleVal = testObj.titleEn || lookupKnownOrCachedEn(testObj.title);
+                    const enDescVal = testObj.descEn || lookupKnownOrCachedEn(testObj.desc);
+                    
+                    if (testObj.type === 'instruction') {
+                        html += `
+                        <div class="card p-4 pt-14 mt-4 relative bg-yellow-50 dark:bg-yellow-900/10 border-yellow-200">
+                            ${moveControls}
+                            <div class="text-sm font-bold text-yellow-700 dark:text-yellow-500 mb-2"><i class="fa-solid fa-file-lines me-1"></i> ${escapeHtml(t('instructionBreakBadge'))}</div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('titleArLabel'))}</label>
+                                    <input type="text" id="m-v-title-${i}" dir="rtl" class="input-field font-bold bg-white dark:bg-gray-800" value="${escapeHtml(testObj.title)}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('titleEnLabel'))}</label>
+                                    <input type="text" id="m-v-title-en-${i}" dir="ltr" class="input-field font-bold bg-white dark:bg-gray-800" value="${escapeHtml(enTitleVal)}">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('textInstrArLabel'))}</label>
+                                    <textarea id="m-v-desc-${i}" dir="rtl" class="input-field h-20 bg-white dark:bg-gray-800">${escapeHtml(testObj.desc)}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('textInstrEnLabel'))}</label>
+                                    <textarea id="m-v-desc-en-${i}" dir="ltr" class="input-field h-20 bg-white dark:bg-gray-800">${escapeHtml(enDescVal)}</textarea>
+                                </div>
+                            </div>
+                        </div>`;
+                    } else {
+                        html += `
+                        <div class="card p-4 pt-14 mt-4 relative">
+                            ${moveControls}
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('titleArLabel'))}</label>
+                                    <input type="text" id="m-v-title-${i}" dir="rtl" class="input-field font-bold" value="${escapeHtml(testObj.title)}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('titleEnLabel'))}</label>
+                                    <input type="text" id="m-v-title-en-${i}" dir="ltr" class="input-field font-bold" value="${escapeHtml(enTitleVal)}">
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col sm:flex-row gap-4 mb-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                                <div class="flex-1">
+                                    <label class="block text-sm font-bold mb-1"><i class="fa-solid fa-clock me-1"></i> ${escapeHtml(t('timerTypeLabel'))}</label>
+                                    <select id="m-v-timer-type-${i}" class="input-field py-1" onchange="document.getElementById('m-v-timer-val-cont-${i}').style.display = this.value === 'down' ? 'block' : 'none'">
+                                        <option value="up" ${testObj.timerType === 'up' || !testObj.timerType ? 'selected' : ''}>${escapeHtml(t('timerUpOption'))}</option>
+                                        <option value="down" ${testObj.timerType === 'down' ? 'selected' : ''}>${escapeHtml(t('timerDownOption'))}</option>
+                                    </select>
+                                </div>
+                                <div class="flex-1" id="m-v-timer-val-cont-${i}" style="display: ${testObj.timerType === 'down' ? 'block' : 'none'}">
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('timerDurationLabel'))}</label>
+                                    <input type="number" id="m-v-timer-sec-${i}" class="input-field py-1" value="${testObj.timerSeconds || 300}">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('instrArLabel'))}</label>
+                                    <textarea id="m-v-desc-${i}" dir="rtl" class="input-field h-20">${escapeHtml(testObj.desc)}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('instrEnLabel'))}</label>
+                                    <textarea id="m-v-desc-en-${i}" dir="ltr" class="input-field h-20">${escapeHtml(enDescVal)}</textarea>
+                                </div>
+                            </div>
+                            
+                            <label class="block text-sm font-bold mb-1">${escapeHtml(t('extImageUrlLabel'))}</label>
+                            <input type="text" id="m-v-img-${i}" class="input-field text-left" dir="ltr" value="${escapeHtml(testObj.imageUrl || '')}" placeholder="https://example.com/image.jpg">
+                            <p class="text-xs text-themeTextMuted mt-1">${escapeHtml(t('extImageHint'))}</p>
+                        </div>`;
+                    }
+                });
+
+                html += `
+                <div class="mt-4 pt-4 flex gap-4 flex-wrap border-b border-themeBorder pb-8">
+                    <button class="btn btn-outline text-sm border-blue-500 text-blue-600" onclick="app.addVerbalQuestion()"><i class="fa-solid fa-plus me-1"></i> ${escapeHtml(t('addVerbalQuestionBtn'))}</button>
+                    <button class="btn btn-outline text-sm border-yellow-500 text-yellow-600" onclick="app.addVerbalInstruction()"><i class="fa-solid fa-file-lines me-1"></i> ${escapeHtml(t('addInstructionBreakBtn'))}</button>
+                </div>`;
+
+                html += `<h3 class="text-xl font-bold text-themePrimary border-b border-themeBorder pb-2 mt-8">${escapeHtml(t('figuralSectionHeading'))}</h3>`;
+                
+                FIGURAL_TESTS.forEach((testObj, i) => {
+                    let moveControls = `
+                        <div class="absolute top-4 end-4 flex items-center gap-2 bg-white px-2 py-1 rounded-lg shadow-sm border border-themeBorder z-10">
+                            ${i > 0 ? `<button class="text-blue-500 hover:text-blue-700 w-6" onclick="app.moveFigural(${i}, -1)" title="${escapeHtml(t('moveUpTitle'))}"><i class="fa-solid fa-arrow-up"></i></button>` : '<span class="w-6"></span>'}
+                            ${i < FIGURAL_TESTS.length - 1 ? `<button class="text-blue-500 hover:text-blue-700 w-6" onclick="app.moveFigural(${i}, 1)" title="${escapeHtml(t('moveDownTitle'))}"><i class="fa-solid fa-arrow-down"></i></button>` : '<span class="w-6"></span>'}
+                            <div class="w-px h-4 bg-gray-300"></div>
+                            <button class="text-red-500 font-bold hover:text-red-700 w-6" onclick="app.deleteFigural(${i})" title="${escapeHtml(t('deleteTitle'))}">&times;</button>
+                        </div>
+                    `;
+                    const enTitleVal = testObj.titleEn || lookupKnownOrCachedEn(testObj.title);
+                    const enDescVal = testObj.descEn || lookupKnownOrCachedEn(testObj.desc);
+
+                    if (testObj.type === 'instruction') {
+                        html += `
+                        <div class="card p-4 pt-14 mt-4 relative bg-yellow-50 dark:bg-yellow-900/10 border-yellow-200">
+                            ${moveControls}
+                            <div class="text-sm font-bold text-yellow-700 dark:text-yellow-500 mb-2"><i class="fa-solid fa-file-lines me-1"></i> ${escapeHtml(t('instructionBreakBadge'))}</div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('titleArLabel'))}</label>
+                                    <input type="text" id="m-f-title-${i}" dir="rtl" class="input-field font-bold bg-white dark:bg-gray-800" value="${escapeHtml(testObj.title)}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('titleEnLabel'))}</label>
+                                    <input type="text" id="m-f-title-en-${i}" dir="ltr" class="input-field font-bold bg-white dark:bg-gray-800" value="${escapeHtml(enTitleVal)}">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('textInstrArLabel'))}</label>
+                                    <textarea id="m-f-desc-${i}" dir="rtl" class="input-field h-20 bg-white dark:bg-gray-800">${escapeHtml(testObj.desc)}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('textInstrEnLabel'))}</label>
+                                    <textarea id="m-f-desc-en-${i}" dir="ltr" class="input-field h-20 bg-white dark:bg-gray-800">${escapeHtml(enDescVal)}</textarea>
+                                </div>
+                            </div>
+                        </div>`;
+                    } else {
+                        html += `
+                        <div class="card p-4 pt-14 mt-4 relative">
+                            ${moveControls}
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('titleArLabel'))}</label>
+                                    <input type="text" id="m-f-title-${i}" dir="rtl" class="input-field font-bold" value="${escapeHtml(testObj.title)}">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('titleEnLabel'))}</label>
+                                    <input type="text" id="m-f-title-en-${i}" dir="ltr" class="input-field font-bold" value="${escapeHtml(enTitleVal)}">
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col sm:flex-row gap-4 mb-3 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                                <div class="flex-1">
+                                    <label class="block text-sm font-bold mb-1"><i class="fa-solid fa-clock me-1"></i> ${escapeHtml(t('timerTypeLabel'))}</label>
+                                    <select id="m-f-timer-type-${i}" class="input-field py-1" onchange="document.getElementById('m-f-timer-val-cont-${i}').style.display = this.value === 'down' ? 'block' : 'none'">
+                                        <option value="up" ${testObj.timerType === 'up' || !testObj.timerType ? 'selected' : ''}>${escapeHtml(t('timerUpOption'))}</option>
+                                        <option value="down" ${testObj.timerType === 'down' ? 'selected' : ''}>${escapeHtml(t('timerDownOption'))}</option>
+                                    </select>
+                                </div>
+                                <div class="flex-1" id="m-f-timer-val-cont-${i}" style="display: ${testObj.timerType === 'down' ? 'block' : 'none'}">
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('timerDurationLabel'))}</label>
+                                    <input type="number" id="m-f-timer-sec-${i}" class="input-field py-1" value="${testObj.timerSeconds || 300}">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('instrArLabel'))}</label>
+                                    <textarea id="m-f-desc-${i}" dir="rtl" class="input-field h-20">${escapeHtml(testObj.desc)}</textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">${escapeHtml(t('instrEnLabel'))}</label>
+                                    <textarea id="m-f-desc-en-${i}" dir="ltr" class="input-field h-20">${escapeHtml(enDescVal)}</textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-blue-50 border border-blue-100 p-3 rounded-lg mb-4">
+                                <label class="block text-sm font-bold text-blue-800 mb-2"><i class="fa-solid fa-image me-1"></i> ${escapeHtml(t('bgImageHeading'))}</label>
+                                
+                                <div class="flex gap-2 mb-3">
+                                    <input type="text" id="m-f-img-url-${i}" class="input-field text-left flex-1 py-1" dir="ltr" placeholder="${escapeHtml(t('imgUrlPlaceholder'))}" value="${escapeHtml(testObj.imageUrl || '')}">
+                                    <button class="btn bg-blue-600 text-white text-sm py-1 px-3" onclick="app.insertUrlImageToCanvas(${i})">${escapeHtml(t('insertUrlBtn'))}</button>
+                                </div>
+                                
+                                <div class="relative flex items-center mb-3">
+                                    <div class="flex-grow border-t border-blue-200"></div>
+                                    <span class="flex-shrink-0 mx-4 text-blue-400 text-xs font-bold">${escapeHtml(t('orFromDevice'))}</span>
+                                    <div class="flex-grow border-t border-blue-200"></div>
+                                </div>
+
+                                <input type="file" id="m-f-img-file-${i}" accept="image/*" class="block w-full text-sm file:me-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer" onchange="app.insertLocalImageToCanvas(${i}, this)">
+                                <p class="text-xs text-blue-600 mt-2">${escapeHtml(t('bgImageTip'))}</p>
+                            </div>
+
+                            <label class="block text-sm font-bold mb-2">${escapeHtml(t('teacherBaseCanvasLabel'))}</label>
+                            <div class="border border-themeBorder rounded overflow-hidden relative">
+                                <canvas id="m-f-canvas-${i}" class="w-full bg-white cursor-crosshair touch-none" style="height:500px;"></canvas>
+                            </div>
+                            
+                            <div class="mt-2 flex gap-2 flex-wrap">
+                                <button class="btn btn-outline text-xs border-gray-400" onclick="app.insertShape(${i}, 'square')"><i class="fa-regular fa-square me-1"></i> ${escapeHtml(t('shapeSquare'))}</button>
+                                <button class="btn btn-outline text-xs border-gray-400" onclick="app.insertShape(${i}, 'circle')"><i class="fa-regular fa-circle me-1"></i> ${escapeHtml(t('shapeCircle'))}</button>
+                                <button class="btn btn-outline text-xs border-gray-400" onclick="app.insertShape(${i}, 'line')"><i class="fa-solid fa-minus me-1"></i> ${escapeHtml(t('shapeLine'))}</button>
+                                <div class="flex-1"></div>
+                                <button class="btn btn-outline text-xs border-gray-400" onclick="app.clearTeacherCanvas(${i})"><i class="fa-solid fa-eraser me-1"></i> ${escapeHtml(t('clearCanvasBtn'))}</button>
+                            </div>
+                        </div>`;
+                    }
+                });
+
+                html += `
+                <div class="mt-4 pt-4 flex gap-4 flex-wrap">
+                    <button class="btn btn-outline text-sm border-purple-500 text-purple-600" onclick="app.addFiguralQuestion()"><i class="fa-solid fa-plus me-1"></i> ${escapeHtml(t('addFiguralQuestionBtn'))}</button>
+                    <button class="btn btn-outline text-sm border-yellow-500 text-yellow-600" onclick="app.addFiguralInstruction()"><i class="fa-solid fa-file-lines me-1"></i> ${escapeHtml(t('addInstructionBreakBtn'))}</button>
+                </div>`;
+
+                container.innerHTML = html;
+
+                app.teacherCanvases = {};
+                FIGURAL_TESTS.forEach((testObj, i) => {
+                    if(testObj.type !== 'instruction') {
+                        const c = document.getElementById(`m-f-canvas-${i}`);
+                        const rect = c.parentElement.getBoundingClientRect();
+                        c.width = rect.width > 0 ? rect.width : 800; // Fallback to 800 if still hidden
+                        c.height = 500;
+                        
+                        const ctx = c.getContext('2d');
+                        ctx.fillStyle = "white";
+                        ctx.fillRect(0,0,c.width,c.height);
+
+                        if(testObj.baseDrawing) {
+                            let img = new Image();
+                            img.src = testObj.baseDrawing;
+                            img.onload = () => app.drawContain(ctx, img, c, 1.0);
+                        }
+
+                        let drawing = false;
+                        const getP = (e) => { const r = c.getBoundingClientRect(); return {x: (e.clientX - r.left)*(c.width/r.width), y: (e.clientY - r.top)*(c.height/r.height)}; };
+                        c.onmousedown = (e) => { drawing = true; ctx.beginPath(); const p = getP(e); ctx.moveTo(p.x, p.y); };
+                        c.onmousemove = (e) => { if(drawing){ const p = getP(e); ctx.lineTo(p.x, p.y); ctx.lineWidth=4; ctx.strokeStyle="black"; ctx.stroke(); } };
+                        c.onmouseup = c.onmouseout = () => { drawing = false; };
+                        
+                        c.ontouchstart = (e) => { e.preventDefault(); drawing = true; ctx.beginPath(); const p = getP(e.touches[0]); ctx.moveTo(p.x, p.y); };
+                        c.ontouchmove = (e) => { e.preventDefault(); if(drawing){ const p = getP(e.touches[0]); ctx.lineTo(p.x, p.y); ctx.lineWidth=4; ctx.strokeStyle="black"; ctx.stroke(); } };
+                        c.ontouchend = () => { drawing = false; };
+
+                        app.teacherCanvases[i] = c;
+                    }
+                });
+            },
+
+            moveVerbal: (index, direction) => {
+                app.syncManageForms();
+                if(index + direction >= 0 && index + direction < VERBAL_TESTS.length) {
+                    const temp = VERBAL_TESTS[index];
+                    VERBAL_TESTS[index] = VERBAL_TESTS[index + direction];
+                    VERBAL_TESTS[index + direction] = temp;
+                    app.renderManageTests();
+                }
+            },
+
+            moveFigural: (index, direction) => {
+                app.syncManageForms();
+                if(index + direction >= 0 && index + direction < FIGURAL_TESTS.length) {
+                    const temp = FIGURAL_TESTS[index];
+                    FIGURAL_TESTS[index] = FIGURAL_TESTS[index + direction];
+                    FIGURAL_TESTS[index + direction] = temp;
+                    app.renderManageTests();
+                }
+            },
+
+            addVerbalQuestion: () => {
+                app.syncManageForms();
+                VERBAL_TESTS.push({ id: 'v'+Date.now(), type: 'verbal', title: "سؤال لفظي جديد", desc: "أدخل التعليمات هنا...", titleEn: "New Verbal Question", descEn: "Enter instructions here...", imageUrl: "" });
+                app.renderManageTests();
+            },
+
+            addFiguralQuestion: () => {
+                app.syncManageForms();
+                FIGURAL_TESTS.push({ id: 'f'+Date.now(), type: 'figural', title: "سؤال شكلي جديد", desc: "أدخل التعليمات هنا...", titleEn: "New Figural Question", descEn: "Enter instructions here...", baseDrawing: null });
+                app.renderManageTests();
+            },
+
+            addVerbalInstruction: () => {
+                app.syncManageForms();
+                VERBAL_TESTS.push({ id: 'i'+Date.now(), type: 'instruction', title: "فاصل تعليمات", desc: "اقرأ التعليمات التالية بتمعن...", titleEn: "Instruction Break", descEn: "Read the following instructions carefully..." });
+                app.renderManageTests();
+            },
+
+            addFiguralInstruction: () => {
+                app.syncManageForms();
+                FIGURAL_TESTS.push({ id: 'i'+Date.now(), type: 'instruction', title: "فاصل تعليمات", desc: "اقرأ التعليمات التالية بتمعن...", titleEn: "Instruction Break", descEn: "Read the following instructions carefully..." });
+                app.renderManageTests();
+            },
+
+            deleteVerbal: (i) => {
+                if(!confirm(t('confirmDeleteItem'))) return;
+                app.syncManageForms();
+                VERBAL_TESTS.splice(i, 1);
+                app.renderManageTests();
+            },
+
+            deleteFigural: (i) => {
+                if(!confirm(t('confirmDeleteItem'))) return;
+                app.syncManageForms();
+                FIGURAL_TESTS.splice(i, 1);
+                app.renderManageTests();
+            },
+
+            insertUrlImageToCanvas: (index) => {
+                const url = document.getElementById(`m-f-img-url-${index}`).value.trim();
+                if(!url) {
+                    alert(t('alertEnterImgUrl'));
+                    return;
+                }
+                const c = app.teacherCanvases[index];
+                if(!c) return;
+                const ctx = c.getContext('2d');
+                
+                let img = new Image();
+                img.crossOrigin = "Anonymous";
+                img.src = url;
+                img.onload = () => {
+                    app.drawContain(ctx, img, c, 1.0);
+                };
+                img.onerror = () => {
+                    alert(t('alertCorsImgLoad'));
+                }
+            },
+
+            insertLocalImageToCanvas: (index, input) => {
+                if(input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const c = app.teacherCanvases[index];
+                        if(!c) return;
+                        const ctx = c.getContext('2d');
+                        
+                        let img = new Image();
+                        img.src = e.target.result;
+                        img.onload = () => {
+                            app.drawContain(ctx, img, c, 1.0);
+                        };
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
+            },
+
+            insertShape: (index, shape) => {
+                const c = app.teacherCanvases[index];
+                if(!c) return;
+                const ctx = c.getContext('2d');
+                ctx.strokeStyle = "black";
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                const cx = c.width / 2;
+                const cy = c.height / 2;
+                if (shape === 'square') {
+                    ctx.rect(cx - 50, cy - 50, 100, 100);
+                } else if (shape === 'circle') {
+                    ctx.arc(cx, cy, 50, 0, Math.PI * 2);
+                } else if (shape === 'line') {
+                    ctx.moveTo(cx - 100, cy);
+                    ctx.lineTo(cx + 100, cy);
+                }
+                ctx.stroke();
+            },
+
+            clearTeacherCanvas: (i) => {
+                const c = app.teacherCanvases[i];
+                if(!c) return;
+                const ctx = c.getContext('2d');
+                ctx.fillStyle = "white";
+                ctx.fillRect(0,0,c.width,c.height);
+            },
+
+            autoTranslateManageFields: async () => {
+                app.syncManageForms();
+                showLoader();
+                try {
+                    const fillList = async (list) => {
+                        for (const testObj of list) {
+                            if (!testObj.titleEn?.trim() && testObj.title?.trim()) {
+                                const trTitle = lookupKnownOrCachedEn(testObj.title) || await translateArToEnOnline(testObj.title);
+                                if (trTitle) testObj.titleEn = trTitle;
+                            }
+                            if (!testObj.descEn?.trim() && testObj.desc?.trim()) {
+                                const trDesc = lookupKnownOrCachedEn(testObj.desc) || await translateArToEnOnline(testObj.desc);
+                                if (trDesc) testObj.descEn = trDesc;
+                            }
+                        }
+                    };
+                    await fillList(VERBAL_TESTS);
+                    await fillList(FIGURAL_TESTS);
+                    app.renderManageTests();
+                    alert(t('autoTranslateDone'));
+                } catch (e) {
+                    console.error("Auto-translate error:", e);
+                }
+                hideLoader();
+            },
+
+            saveManagedTests: async () => {
+                try {
+                    app.syncManageForms();
+                    showLoader();
+                    await DB.saveTests(VERBAL_TESTS, FIGURAL_TESTS);
+                    app.showScreen('screen-teacher-dash');
+                } catch (e) {
+                    console.error("Error saving managed tests:", e);
+                    alert(t('alertSaveConfigError'));
+                }
+                hideLoader();
+            },
+
+         
+            // --- Teacher Evaluation ---
+            openEvaluation: (idx) => {
+                const sub = state.submissions[idx];
+                if (!sub) return;
+                state.activeEvaluationIndex = idx;
+                
+                document.getElementById('eval-student-name').innerText = sub.student.name;
+                document.getElementById('eval-student-school').innerHTML = `<i class="fa-solid fa-school me-1"></i> ${escapeHtml(sub.student.college || '---')}`;
+                document.getElementById('eval-student-date').innerHTML = `<i class="fa-regular fa-calendar me-1"></i> ${escapeHtml(sub.student.date)}`;
+                
+                const container = document.getElementById('eval-tests-container');
+                container.innerHTML = '';
+                
+                const renderScoreInputs = (id, prevEval) => `
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-4 border-t border-themeBorder">
+                        <div><label class="block text-xs font-bold text-themeTextMuted mb-1">${escapeHtml(t('fluencyLabel'))}</label><input type="number" id="score-${id}-fl" class="input-field py-1" value="${prevEval?.fl||''}" placeholder="${escapeHtml(t('scorePlaceholder'))}"></div>
+                        <div><label class="block text-xs font-bold text-themeTextMuted mb-1">${escapeHtml(t('flexibilityLabel'))}</label><input type="number" id="score-${id}-fx" class="input-field py-1" value="${prevEval?.fx||''}" placeholder="${escapeHtml(t('scorePlaceholder'))}"></div>
+                        <div><label class="block text-xs font-bold text-themeTextMuted mb-1">${escapeHtml(t('originalityLabel'))}</label><input type="number" id="score-${id}-or" class="input-field py-1" value="${prevEval?.or||''}" placeholder="${escapeHtml(t('scorePlaceholder'))}"></div>
+                        <div><label class="block text-xs font-bold text-themeTextMuted mb-1">${escapeHtml(t('elaborationLabel'))}</label><input type="number" id="score-${id}-el" class="input-field py-1" value="${prevEval?.el||''}" placeholder="${escapeHtml(t('scorePlaceholder'))}"></div>
+                    </div>
+                `;
+                
+                VERBAL_TESTS.forEach(testObj => {
+                    if (testObj.type === 'instruction') return;
+                    const ans = sub.answers[testObj.id];
+                    if(!ans) return;
+                    const rubric = getRubric(testObj.id);
+                    let html = `
+                        <div class="bg-themeBg border border-themeBorder rounded-xl p-5 relative rubric-container">
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="font-bold text-lg text-themePrimary">${escapeHtml(getTestField(testObj, 'title'))}</h4>
+                                <div class="text-sm bg-white border border-themeBorder px-3 py-1 rounded-full text-themeTextMuted"><i class="fa-solid fa-stopwatch me-1"></i> ${escapeHtml(app.formatTime(ans.timeMs))}</div>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${ans.inputs.map((v,i) => `<span class="bg-white border border-themeBorder px-3 py-1 rounded-lg text-sm">${i+1}. ${escapeHtml(v)}</span>`).join('')}
+                                ${ans.inputs.length===0 ? `<span class="text-red-500 text-sm">${escapeHtml(t('noAnswerMsg'))}</span>` : ''}
+                            </div>
+                            
+                            <button class="text-blue-500 text-xs font-bold underline mb-2"><i class="fa-solid fa-lightbulb me-1"></i> ${escapeHtml(t('showRubricBtn'))}</button>
+                            <div class="rubric-hint text-sm">
+                                <strong class="text-blue-600 block mb-1">${escapeHtml(t('fluencyShort'))}:</strong> ${escapeHtml(rubric.fluency)}<br>
+                                <strong class="text-green-600 block mt-2 mb-1">${escapeHtml(t('flexibilityShort'))}:</strong> ${escapeHtml(rubric.flex)}<br>
+                                <strong class="text-purple-600 block mt-2 mb-1">${escapeHtml(t('originalityShort'))}:</strong> ${escapeHtml(rubric.orig)}<br>
+                                <strong class="text-orange-600 block mt-2 mb-1">${escapeHtml(t('elaborationShort'))}:</strong> ${escapeHtml(rubric.elab)}
+                            </div>
+                            
+                            ${renderScoreInputs(testObj.id, sub.evaluation?.[testObj.id])}
+                        </div>`;
+                    container.innerHTML += html;
+                });
+
+                FIGURAL_TESTS.forEach(testObj => {
+                    if (testObj.type === 'instruction') return;
+                    const ans = sub.answers[testObj.id];
+                    if(!ans) return;
+                    const rubric = getRubric(testObj.id);
+                    let html = `
+                        <div class="bg-themeBg border border-themeBorder rounded-xl p-5 relative rubric-container">
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="font-bold text-lg text-themePrimary">${escapeHtml(getTestField(testObj, 'title'))}</h4>
+                                <div class="text-sm bg-white border border-themeBorder px-3 py-1 rounded-full text-themeTextMuted"><i class="fa-solid fa-stopwatch me-1"></i> ${escapeHtml(app.formatTime(ans.timeMs))}</div>
+                            </div>
+                            <div class="mb-4 text-center bg-white border border-themeBorder rounded-xl p-2">
+                                <img src="${ans.drawing}" class="max-h-[300px] mx-auto rounded object-contain bg-white">
+                                <div class="mt-2 text-sm font-bold p-2 bg-gray-50 rounded text-start">${escapeHtml(t('attachedTitlesLabel'))}<br> <span class="font-normal whitespace-pre-wrap">${escapeHtml(ans.titles || t('untitled'))}</span></div>
+                            </div>
+                            
+                            <button class="text-blue-500 text-xs font-bold underline mb-2"><i class="fa-solid fa-lightbulb me-1"></i> ${escapeHtml(t('showRubricBtn'))}</button>
+                            <div class="rubric-hint text-sm">
+                                <strong class="text-blue-600 block mb-1">${escapeHtml(t('fluencyShort'))}:</strong> ${escapeHtml(rubric.fluency)}<br>
+                                <strong class="text-green-600 block mt-2 mb-1">${escapeHtml(t('flexibilityShort'))}:</strong> ${escapeHtml(rubric.flex)}<br>
+                                <strong class="text-purple-600 block mt-2 mb-1">${escapeHtml(t('originalityShort'))}:</strong> ${escapeHtml(rubric.orig)}<br>
+                                <strong class="text-orange-600 block mt-2 mb-1">${escapeHtml(t('elaborationShort'))}:</strong> ${escapeHtml(rubric.elab)}
+                            </div>
+
+                            ${renderScoreInputs(testObj.id, sub.evaluation?.[testObj.id])}
+                        </div>`;
+                    container.innerHTML += html;
+                });
+
+                app.showScreen('screen-teacher-eval');
+            },
+
+            generateCertificate: async () => {
+                const sub = state.submissions[state.activeEvaluationIndex];
+                const evalData = {};
+                let totals = { fl:0, fx:0, or:0, el:0 };
+                
+                [...VERBAL_TESTS, ...FIGURAL_TESTS].forEach(testObj => {
+                    if (testObj.type === 'instruction') return;
+                    if(sub.answers[testObj.id]) {
+                        const fl = parseInt(document.getElementById(`score-${testObj.id}-fl`)?.value || 0);
+                        const fx = parseInt(document.getElementById(`score-${testObj.id}-fx`)?.value || 0);
+                        const or = parseInt(document.getElementById(`score-${testObj.id}-or`)?.value || 0);
+                        const el = parseInt(document.getElementById(`score-${testObj.id}-el`)?.value || 0);
+                        evalData[testObj.id] = {fl, fx, or, el};
+                        totals.fl += fl; totals.fx += fx; totals.or += or; totals.el += el;
+                    }
+                });
+
+                showLoader();
+                try {
+                    await DB.saveEval(sub.id, evalData);
+                    state.lastCertTotals = totals;
+                    
+                    document.getElementById('cert-name').innerText = sub.student.name;
+                    document.getElementById('cert-date').innerText = new Date().toLocaleDateString('en-GB');
+                    document.getElementById('cert-id').innerText = sub.id;
+                    
+                    document.getElementById('cert-val-fluency').innerText = totals.fl;
+                    document.getElementById('cert-val-flexibility').innerText = totals.fx;
+                    document.getElementById('cert-val-originality').innerText = totals.or;
+                    document.getElementById('cert-val-elaboration').innerText = totals.el;
+                    document.getElementById('cert-val-total').innerText = totals.fl + totals.fx + totals.or + totals.el;
+
+                    app.showScreen('screen-certificate');
+                    app.renderChart(totals);
+                } catch (e) {
+                    console.error(e);
+                    alert(t('alertSaveEvalError'));
+                }
+                hideLoader();
+            },
+
+            renderChart: (totals) => {
+                const ctx = document.getElementById('cert-chart').getContext('2d');
+                if(window.certChartInstance) window.certChartInstance.destroy();
+                
+                window.certChartInstance = new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: [t('fluencyShort'), t('flexibilityShort'), t('originalityShort'), t('elaborationShort')],
+                        datasets: [{
+                            label: t('chartScoreLabel'),
+                            data: [totals.fl, totals.fx, totals.or, totals.el],
+                            backgroundColor: 'rgba(59, 130, 246, 0.2)',
+                            borderColor: 'rgba(59, 130, 246, 1)',
+                            pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(59, 130, 246, 1)',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        scales: { r: { beginAtZero: true, suggestedMax: 50, ticks: { display: false } } },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            },
+
+            downloadCertificate: () => {
+                const node = document.getElementById('certificate-node');
+                html2canvas(node, { scale: 2, useCORS: true }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `Torrance_Certificate_${state.submissions[state.activeEvaluationIndex].student.name}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            }
+        };
+
+        // Initialize UI Theme & Language on load
+        let savedTheme = 'refero';
+        let savedLang = 'ar';
+        try {
+            savedTheme = localStorage.getItem('torrance_theme') || 'refero';
+            savedLang = localStorage.getItem('torrance_lang') || 'ar';
+        } catch(e) {}
+        app.changeTheme(savedTheme);
+        app.setLanguage(savedLang);
+        
+        // Load initial config from Firebase when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            initAppConfig();
+        });
+    </script>
+</body>
+</html>
